@@ -1,0 +1,17 @@
+{
+  "workload_trace.csv": "71e36cc8e4b4f57ce5a7e81e4122ae80cf30c226e2cd5b154e215532a3fdc68d",
+  "network_trace.csv": "e18aba000c35e643296c5c171c9f3c50e17bd0f5bda555e9cf93fa1ae924ee1c",
+  "compute_trace.csv": "15e7369e5c957110ae794d5b50fb7f3d841162c7a02b4244d33da820d34bc583",
+  "scenario": "combined",
+  "network_disturbance": true,
+  "compute_disturbance": true,
+  "disturbance_window": {
+    "start": 42.82251475256551,
+    "end": 76.79461326616024
+  },
+  "trace_seed": 4242,
+  "lambda_ref_rr": 180.0,
+  "load_ratio": 0.95,
+  "actual_arrival_rate": 171.0,
+  "test_seed": 4242
+}

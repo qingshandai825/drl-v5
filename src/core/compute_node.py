@@ -22,6 +22,8 @@ class ComputeNode:
     current_finish_estimate: float | None = None
     busy_time: float = 0.0
     max_queue_depth: int = 0
+    queue_depth_area: float = 0.0
+    last_queue_event_time: float = 0.0
     assigned_count: int = 0
 
     @property
@@ -38,4 +40,3 @@ class ComputeNode:
     def estimated_backlog(self, now: float, estimator: Callable[[Task, "ComputeNode", float], float]) -> float:
         remaining = max(0.0, (self.current_finish_estimate or now) - now) if self.busy else 0.0
         return remaining + sum(estimator(task, self, now) for task in self.queue)
-

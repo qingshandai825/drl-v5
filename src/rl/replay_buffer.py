@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import deque, namedtuple
 import random
 
-Transition = namedtuple("Transition", "state action reward next_state done next_mask")
+Transition = namedtuple("Transition", "state action reward next_state done next_mask delta_t")
 
 class ReplayBuffer:
     def __init__(self, capacity: int, seed: int = 0):

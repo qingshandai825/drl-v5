@@ -1,0 +1,21 @@
+{
+  "arrival_rate": 18.0,
+  "actual_arrival_rate": 18.0,
+  "lambda_ref_rr": 180.0,
+  "load_ratio": 0.1,
+  "scenario": "combined",
+  "policy": "least_queue",
+  "slo_goodput": 17.266666666666666,
+  "violation_rate": 0.0014457831325300763,
+  "mean_e2e": 0.036971029506373536,
+  "p95_e2e": 0.06499999999999773,
+  "p99_e2e": 0.08544503523174392,
+  "mean_queue_wait": 0.0026153668557735836,
+  "p95_queue_wait": 0.018560673310101767,
+  "throughput": 17.291666666666668,
+  "mean_utilization": 0.04701203703703671,
+  "max_queue_depth": 3,
+  "mean_queue_depth": 0.0050248946534538754,
+  "drain_time": 0.0,
+  "drained": true
+}

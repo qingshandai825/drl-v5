@@ -1,0 +1,4 @@
+{
+  "lambda_ref_rr": 180.0,
+  "meaning": "Round Robin reference knee point; not physical cluster saturation capacity"
+}

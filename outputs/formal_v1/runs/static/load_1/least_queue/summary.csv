@@ -1,0 +1,2 @@
+arrival_rate,actual_arrival_rate,lambda_ref_rr,load_ratio,scenario,policy,slo_goodput,violation_rate,mean_e2e,p95_e2e,p99_e2e,mean_queue_wait,p95_queue_wait,throughput,mean_utilization,max_queue_depth,mean_queue_depth,drain_time,drained
+180.0,180.0,180.0,1.0,static,least_queue,154.49166666666667,0.14365559610143652,0.07611541648528343,0.18639024848588684,0.27560653810964225,0.031993517090393955,0.12317499834812506,180.40833333333333,0.6251500124592744,11,0.6418397501531257,0.10859897111666328,True

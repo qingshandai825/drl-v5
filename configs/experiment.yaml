@@ -1,9 +1,16 @@
 warmup_s: 20.0
 measurement_s: 120.0
 drain_until_empty: true
-capacity_scan:
+rr_reference_scan:
   rates: [20, 40, 60, 80, 100, 120, 150, 180, 220, 260]
   queue_wait_growth_factor: 2.0
   utilization_threshold: 0.85
   p95_growth_factor: 1.5
-
+formal_v1:
+  load_ratios: [0.6, 0.8, 0.95, 1.0, 1.1]
+  scenarios: [static, network, compute, combined]
+  test_seed: 4242
+  msl_scenario: combined
+  msl_rates: [18, 36, 54, 72, 90, 108, 126, 144, 162, 180, 198, 216, 234, 252]
+  slo_satisfaction_threshold: 0.95
+  max_drain_s: 120.0

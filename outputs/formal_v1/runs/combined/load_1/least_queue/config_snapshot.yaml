@@ -1,0 +1,162 @@
+seed: 42
+topology_file: configs/topology.yaml
+workload_file: configs/workload.yaml
+experiment_file: configs/experiment.yaml
+benchmark_file: D:\java\develop\drl-v5\data\benchmark_profiles.csv
+compute_dynamics:
+  normal_factor: 1.0
+  busy_factor: 1.5
+reward:
+  alpha: 1.0
+  beta: 1.0
+reference_load:
+  lambda_ref_rr: 180.0
+  tolerance: 1.0e-09
+ddqn:
+  hidden_sizes:
+  - 128
+  - 128
+  learning_rate: 0.001
+  gamma: 0.99
+  batch_size: 64
+  replay_capacity: 50000
+  target_update_interval: 250
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_fraction: 0.9
+  train_episodes: 16
+  train_load_ratios:
+  - 0.6
+  - 0.8
+  - 0.95
+  - 1.0
+  train_scenarios:
+  - static
+  - network
+  - compute
+  - combined
+  train_seed_start: 1001
+  validation_seed: 900001
+  learning_frequency: 4
+  checkpoint: outputs/formal_v1/ddqn.pt
+topology:
+  centers:
+  - center_id: C1
+    base_network_delay_s: 0.005
+    nodes:
+    - node_id: N1
+      gpu_type: A100
+      supported_task_types:
+      - resnet
+      - bert
+    - node_id: N2
+      gpu_type: A100
+      supported_task_types:
+      - resnet
+      - bert
+    - node_id: N3
+      gpu_type: T4
+      supported_task_types:
+      - resnet
+      - bert
+  - center_id: C2
+    base_network_delay_s: 0.015
+    nodes:
+    - node_id: N4
+      gpu_type: A100
+      supported_task_types:
+      - resnet
+      - bert
+    - node_id: N5
+      gpu_type: T4
+      supported_task_types:
+      - resnet
+      - bert
+    - node_id: N6
+      gpu_type: T4
+      supported_task_types:
+      - resnet
+      - bert
+  - center_id: C3
+    base_network_delay_s: 0.03
+    nodes:
+    - node_id: N7
+      gpu_type: A100
+      supported_task_types:
+      - resnet
+      - bert
+    - node_id: N8
+      gpu_type: T4
+      supported_task_types:
+      - resnet
+      - bert
+    - node_id: N9
+      gpu_type: T4
+      supported_task_types:
+      - resnet
+      - bert
+workload:
+  arrival_rate: 60.0
+  task_mix:
+    resnet: 0.6
+    bert: 0.4
+  slo_s:
+    resnet: 0.1
+    bert: 0.18
+experiment:
+  warmup_s: 20.0
+  measurement_s: 120.0
+  drain_until_empty: true
+  rr_reference_scan:
+    rates:
+    - 20
+    - 40
+    - 60
+    - 80
+    - 100
+    - 120
+    - 150
+    - 180
+    - 220
+    - 260
+    queue_wait_growth_factor: 2.0
+    utilization_threshold: 0.85
+    p95_growth_factor: 1.5
+  formal_v1:
+    load_ratios:
+    - 0.6
+    - 0.8
+    - 0.95
+    - 1.0
+    - 1.1
+    scenarios:
+    - static
+    - network
+    - compute
+    - combined
+    test_seed: 4242
+    msl_scenario: combined
+    msl_rates:
+    - 108
+    - 126
+    - 144
+    - 162
+    - 180
+    - 198
+    - 216
+    - 234
+    - 252
+    slo_satisfaction_threshold: 0.95
+    max_drain_s: 120.0
+run:
+  scenario: combined
+  network_disturbance: true
+  compute_disturbance: true
+  disturbance_window:
+    start: 42.82251475256551
+    end: 76.79461326616024
+  trace_seed: 4242
+  lambda_ref_rr: 180.0
+  load_ratio: 1.0
+  actual_arrival_rate: 180.0
+  test_seed: 4242

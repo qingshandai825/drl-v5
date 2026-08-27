@@ -1,0 +1,13 @@
+{
+  "workload_trace.csv": "5754d03935671e9ac2026f382ff6f119c63d6eca72e1b4f42eb5128f784f1645",
+  "network_trace.csv": "c8f8f58cf3d22ae1732019704494be4af85cab404e1bebd48e5896b62dc81b87",
+  "compute_trace.csv": "7fdd65d190162345aa73e72d745bf3b02dbf6df604456120610a81b3ea2df60a",
+  "scenario": "static",
+  "network_disturbance": false,
+  "compute_disturbance": false,
+  "disturbance_window": null,
+  "trace_seed": 42,
+  "reference_metric": "rr_knee",
+  "seed": 42,
+  "actual_arrival_rate": 120.0
+}

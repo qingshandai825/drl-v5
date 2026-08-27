@@ -1,0 +1,13 @@
+policy,scenario,phase,dimension,target,assigned_tasks,assignment_ratio
+ddqn,combined,overall,node,N1,2075,1.0
+ddqn,combined,overall,center,C1,2075,1.0
+ddqn,combined,overall,gpu,A100,2075,1.0
+ddqn,combined,before,node,N1,391,1.0
+ddqn,combined,before,center,C1,391,1.0
+ddqn,combined,before,gpu,A100,391,1.0
+ddqn,combined,during,node,N1,565,1.0
+ddqn,combined,during,center,C1,565,1.0
+ddqn,combined,during,gpu,A100,565,1.0
+ddqn,combined,after,node,N1,1119,1.0
+ddqn,combined,after,center,C1,1119,1.0
+ddqn,combined,after,gpu,A100,1119,1.0

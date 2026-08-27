@@ -39,6 +39,7 @@ class SchedulingEnv(gym.Env):
         return self.encoder.encode(obs), {"action_mask": obs["action_mask"]}
 
     def step(self, action):
+        decision_time = float(self.sim.env.now)
         mask = self.sim.valid_node_mask(self.current_task)
         if not 0 <= int(action) < len(mask) or not mask[int(action)]:
             raise ValueError("Action is masked/invalid")
@@ -58,4 +59,5 @@ class SchedulingEnv(gym.Env):
         beta = float(self.config["reward"]["beta"])
         reward = -alpha * (cost - self.prev_cost) - beta * (misses - self.prev_misses)
         self.prev_cost, self.prev_misses = cost, misses
+        info["delta_t"] = float(self.sim.env.now - decision_time)
         return obs, float(reward), terminated, False, info

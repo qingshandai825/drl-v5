@@ -162,6 +162,7 @@ class Simulator:
     def _network_delivery(self, task: Task, node: ComputeNode, delay: float):
         yield self.env.timeout(delay)
         task.node_arrival_time = self.env.now
+        self._advance_node_queue_area(node, self.env.now)
         node.queue.append(task)
         node.max_queue_depth = max(node.max_queue_depth, node.queue_depth)
         yield node._wake.put(True)
@@ -171,6 +172,7 @@ class Simulator:
             yield node._wake.get()
             if node.busy or not node.queue:
                 continue
+            self._advance_node_queue_area(node, self.env.now)
             task = node.queue.popleft()
             node.current_task = task
             task.compute_start_time = self.env.now
@@ -198,18 +200,30 @@ class Simulator:
             task.slo_missed = True
             self.deadline_misses += 1
 
+    def _advance_node_queue_area(self, node: ComputeNode, now: float) -> None:
+        interval_start = max(node.last_queue_event_time, self.warmup_s)
+        interval_end = min(now, self.measurement_end)
+        if interval_end > interval_start:
+            node.queue_depth_area += node.queue_depth * (interval_end - interval_start)
+        node.last_queue_event_time = now
+
     def _maybe_finish(self) -> None:
         if self.generation_done and self.active_tasks == 0 and not self.done_event.triggered:
             self._advance_holding_cost(self.env.now)
             self.done_event.succeed()
 
-    def run(self, arrival_rate: float | None = None, load_ratio: float | None = None) -> SimulationResult:
+    def run(self, arrival_rate: float | None = None, load_ratio: float | None = None,
+            lambda_ref_rr: float | None = None, scenario: str | None = None) -> SimulationResult:
         if self.policy is None:
             raise ValueError("run() requires a policy")
         self.start()
         self.env.run(until=self.done_event)
+        for node in self.nodes:
+            self._advance_node_queue_area(node, self.env.now)
         task_frame = build_task_results(self.tasks)
         node_frame = build_node_results(self.nodes, self.measurement_s)
         rate = float(arrival_rate if arrival_rate is not None else self.config["workload"]["arrival_rate"])
-        summary = build_summary(task_frame, node_frame, rate, self.policy.name, self.measurement_s, load_ratio)
+        summary = build_summary(task_frame, node_frame, rate, self.policy.name, self.measurement_s,
+                                load_ratio, lambda_ref_rr, scenario,
+                                max(0.0, self.env.now - self.measurement_end))
         return SimulationResult(task_frame, node_frame, summary, self.holding_cost, self.deadline_misses)

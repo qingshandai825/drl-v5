@@ -1,0 +1,5 @@
+scenario,policy,maximum_sustainable_load,slo_satisfaction_threshold,max_drain_s,below_scan_min,censored_at_max_rate
+combined,ddqn,18.0,0.95,120.0,False,False
+combined,greedy,108.0,0.95,120.0,False,False
+combined,least_queue,72.0,0.95,120.0,False,False
+combined,round_robin,144.0,0.95,120.0,False,False
