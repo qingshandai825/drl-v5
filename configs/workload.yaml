@@ -1,0 +1,8 @@
+arrival_rate: 60.0
+task_mix:
+  resnet: 0.6
+  bert: 0.4
+slo_s:
+  resnet: 0.100
+  bert: 0.180
+

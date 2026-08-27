@@ -1,0 +1,15 @@
+{
+  "arrival_rate": 180.0,
+  "load_ratio": null,
+  "policy": "round_robin",
+  "slo_goodput": 160.99166666666667,
+  "violation_rate": 0.10535333889043252,
+  "mean_e2e": 0.0703523474684559,
+  "p95_e2e": 0.15721480367380433,
+  "p99_e2e": 0.21752979794984653,
+  "mean_queue_wait": 0.01803943647466271,
+  "p95_queue_wait": 0.09197763105675207,
+  "throughput": 179.95,
+  "mean_utilization": 0.7125605180157364,
+  "max_queue_depth": 7
+}

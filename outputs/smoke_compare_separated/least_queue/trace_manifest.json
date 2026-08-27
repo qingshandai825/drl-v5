@@ -1,0 +1,8 @@
+{
+  "workload_trace.csv": "621b584bd4fffaef71dc530d3ee228cb6ab8a9aa06fca98035457b32d1c68f0b",
+  "network_trace.csv": "ddaae1fdebb941867b3d2460125261c2a7e7f366d6e561b179b312922dd76c8b",
+  "compute_trace.csv": "4eca44022b09ade3a869c1534dc7edac21f529fbda16ba504edf07271b4af0ae",
+  "lambda_sat": 1.0,
+  "load_ratio": 0.8,
+  "seed": 42
+}

@@ -1,0 +1,2 @@
+arrival_rate,load_ratio,policy,slo_goodput,violation_rate,mean_e2e,p95_e2e,p99_e2e,mean_queue_wait,p95_queue_wait,throughput,mean_utilization,max_queue_depth
+20.0,,round_robin,20.825,0.0,0.05188235294117503,0.09000000000000341,0.09000000000000341,0.0,0.0,20.825,0.08156015497700084,1

@@ -1,0 +1,15 @@
+{
+  "arrival_rate": 0.8,
+  "load_ratio": 0.8,
+  "policy": "greedy",
+  "slo_goodput": 0.8666666666666667,
+  "violation_rate": 0.0,
+  "mean_e2e": 0.03266346153845879,
+  "p95_e2e": 0.056999999999995055,
+  "p99_e2e": 0.05700000000000216,
+  "mean_queue_wait": 0.0,
+  "p95_queue_wait": 0.0,
+  "throughput": 0.8666666666666667,
+  "mean_utilization": 0.002349074074074054,
+  "max_queue_depth": 1
+}

@@ -1,0 +1,23 @@
+seed: 42
+topology_file: configs/topology.yaml
+workload_file: configs/workload.yaml
+experiment_file: configs/experiment.yaml
+benchmark_file: data/benchmark_profiles.csv
+compute_dynamics:
+  normal_factor: 1.0
+  busy_factor: 1.5
+reward:
+  alpha: 1.0
+  beta: 1.0
+ddqn:
+  hidden_sizes: [128, 128]
+  learning_rate: 0.001
+  gamma: 0.99
+  batch_size: 64
+  replay_capacity: 50000
+  target_update_interval: 250
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_steps: 10000
+  train_episodes: 3
+  checkpoint: outputs/ddqn.pt

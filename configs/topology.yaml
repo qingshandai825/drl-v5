@@ -1,0 +1,20 @@
+centers:
+  - center_id: C1
+    base_network_delay_s: 0.005
+    nodes:
+      - {node_id: N1, gpu_type: A100, supported_task_types: [resnet, bert]}
+      - {node_id: N2, gpu_type: A100, supported_task_types: [resnet, bert]}
+      - {node_id: N3, gpu_type: T4, supported_task_types: [resnet, bert]}
+  - center_id: C2
+    base_network_delay_s: 0.015
+    nodes:
+      - {node_id: N4, gpu_type: A100, supported_task_types: [resnet, bert]}
+      - {node_id: N5, gpu_type: T4, supported_task_types: [resnet, bert]}
+      - {node_id: N6, gpu_type: T4, supported_task_types: [resnet, bert]}
+  - center_id: C3
+    base_network_delay_s: 0.030
+    nodes:
+      - {node_id: N7, gpu_type: A100, supported_task_types: [resnet, bert]}
+      - {node_id: N8, gpu_type: T4, supported_task_types: [resnet, bert]}
+      - {node_id: N9, gpu_type: T4, supported_task_types: [resnet, bert]}
+

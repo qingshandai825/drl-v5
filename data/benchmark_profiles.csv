@@ -1,0 +1,6 @@
+task_type,gpu_type,batch_size,base_service_time_s,source_type
+resnet,A100,1,0.018,synthetic_calibration
+resnet,T4,1,0.035,synthetic_calibration
+bert,A100,1,0.032,synthetic_calibration
+bert,T4,1,0.060,synthetic_calibration
+
