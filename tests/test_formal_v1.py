@@ -11,6 +11,7 @@ from src.config import load_config
 from src.experiments.formal_v1 import run_formal_v1
 from src.experiments.scenarios import build_scenario
 from src.metrics.behavior import assignment_behavior
+from src.rl.state_encoder import StateEncoder
 
 
 @pytest.fixture
@@ -55,6 +56,22 @@ def test_assignment_ratios_sum_to_one():
     assert all(value == pytest.approx(1.0) for value in overall.groupby("dimension").assignment_ratio.sum())
 
 
+def test_ddqn_continuous_state_is_bounded(config):
+    encoder = StateEncoder(config)
+    observation = {
+        "task_type": "resnet", "normalized_slo": 0.1,
+        "center_network_delays": [0.005, 0.03, 0.5],
+        "nodes": [{"gpu_type": "A100", "slowdown_factor": 1.5,
+                   "queue_depth": 10000, "committed_backlog": 500.0,
+                   "in_flight_count": 100, "busy": True}
+                  for _ in range(9)],
+    }
+    state = encoder.encode(observation)
+    assert np.isfinite(state).all()
+    assert state.min() >= 0.0
+    assert state.max() <= 1.0
+
+
 def test_formal_smoke_records_correct_load_and_report(config, tmp_path):
     summary, msl = run_formal_v1(config, tmp_path, train_episodes=4)
     expected = config["reference_load"]["lambda_ref_rr"] * 0.6
@@ -63,4 +80,9 @@ def test_formal_smoke_records_correct_load_and_report(config, tmp_path):
     assert set(summary.policy) == {"round_robin", "least_queue", "greedy", "ddqn"}
     assert (tmp_path / "experiment_report.md").exists()
     assert (tmp_path / "training" / "training_log.csv").exists()
+    replay = pd.read_csv(tmp_path / "training" / "replay_distribution.csv")
+    assert set(replay.scenario) == {"static", "network", "compute", "combined"}
+    assert set(replay.load_ratio) == {0.6, 0.8, 0.95, 1.0}
+    assert replay.stored_fraction.max() / replay.stored_fraction.min() < 3.0
+    assert replay.training_sample_fraction.max() / replay.training_sample_fraction.min() < 2.0
     assert not msl.empty

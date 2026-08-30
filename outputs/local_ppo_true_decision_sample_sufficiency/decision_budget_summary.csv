@@ -1,0 +1,4 @@
+decision_budget,training_actual_true_decisions,selected_checkpoint_true_decisions,episodes,simulation_gpu_ready_events,forced_single_action_events,semantically_duplicate_action_events,true_decision_fraction,first_train_seed,last_train_seed,train_seed_count,selected_candidate,selected_validation_return
+5000,5009,4650,153,307121,302112,8233,0.016309532724886933,61001,61153,153,90pct,-1661.0113861299958
+20000,20001,19097,598,1201370,1181369,32558,0.016648492970525317,61001,61598,598,95pct,-1581.1434973188225
+50000,50007,50007,1819,3646733,3596726,93309,0.013712821860004557,61001,62822,1819,100pct,-1535.4353698440354

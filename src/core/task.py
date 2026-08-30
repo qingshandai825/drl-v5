@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -14,10 +14,18 @@ class Task:
     assigned_node_id: str | None = None
     dispatch_time: float | None = None
     node_arrival_time: float | None = None
+    queue_enter_time: float | None = None
+    original_fifo_sequence_number: int | None = None
     compute_start_time: float | None = None
     finish_time: float | None = None
     slo_missed: bool = False
     service_time_snapshot: float | None = None
+    committed_service_estimate: float | None = None
+    batch_size: int | None = None
+    bypassed_count: int = 0
+    total_bypassed_wait: float = 0.0
+    max_continuous_bypass_time: float = 0.0
+    _continuous_bypass_start: float | None = field(default=None, repr=False)
 
     @property
     def network_delay(self) -> float | None:
@@ -48,4 +56,3 @@ class Task:
         if self.finish_time is None:
             return None
         return self.e2e_latency <= self.slo_s
-

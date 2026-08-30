@@ -1,0 +1,4 @@
+target_node,dimension,probability_at_min_value,probability_at_max_value,signed_probability_change,absolute_probability_span,monotonic_decrease,practical_change_threshold,practically_significant
+N4,committed_backlog,0.1984906941652298,0.18964819610118866,-0.008842498064041138,0.008842498064041138,True,0.01,False
+N4,slowdown_factor,0.1984906941652298,0.19996820390224457,0.0014775097370147705,0.0017765909433364868,False,0.01,False
+N4,network_delay,0.19902704656124115,0.19934283196926117,0.00031578540802001953,0.0008642971515655518,False,0.01,False

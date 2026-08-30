@@ -9,6 +9,7 @@ import pytest
 from src.config import load_config
 from src.core.network import StepTrace
 from src.core.simulator import Simulator
+from src.core.task import Task
 from src.policies import GreedyPolicy, RoundRobinPolicy
 from src.rl.reward import HoldingCostTracker
 from src.workload.dynamics import default_compute_trace, default_network_trace, write_rows
@@ -45,6 +46,20 @@ def test_queue_grows_for_multiple_tasks_on_one_node(config):
                  [{"time": 0, "center_id": c["center_id"], "network_delay_s": 0}
                   for c in config["topology"]["centers"]])
     assert result.nodes.max_queue_depth.max() >= 1
+
+
+def test_greedy_accounts_for_inflight_committed_work(config):
+    sim = Simulator(config, [])
+    greedy = GreedyPolicy()
+    first = Task("T0", "resnet", 0.0, 1.0)
+    second = Task("T1", "resnet", 0.0, 1.0)
+    first_node = greedy.select_node(first, sim)
+    sim.dispatch(first, first_node)
+    assert sim.nodes[first_node].queue_depth == 0
+    assert sim.nodes[first_node].in_flight_count == 1
+    assert sim.committed_backlog(first_node) == pytest.approx(0.018)
+    second_node = greedy.select_node(second, sim)
+    assert second_node != first_node
 
 
 def test_slowdown_multiplies_service_time(config):

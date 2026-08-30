@@ -1,0 +1,4 @@
+probe,classifier,retained_features,train_seed_count,test_seed_count,train_samples,test_samples,train_accuracy,test_accuracy,majority_class_baseline,shared_actor_can_access_row_slot
+center_from_static_content,linear_softmax,gpu_A100|gpu_T4|t1|t4|t4_per_task|batch_compute_saving,2,1,5400,2700,0.4444444444444444,0.4444444444444444,0.3333333333333333,False
+node_from_static_content,linear_softmax,gpu_A100|gpu_T4|t1|t4|t4_per_task|batch_compute_saving,2,1,5400,2700,0.2222222222222222,0.2222222222222222,0.1111111111111111,False
+node_from_external_row_slot_upper_bound,identity_lookup,external row slot,2,1,5400,2700,1.0,1.0,0.1111111111111111,False

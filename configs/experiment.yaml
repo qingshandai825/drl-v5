@@ -14,3 +14,98 @@ formal_v1:
   msl_rates: [18, 36, 54, 72, 90, 108, 126, 144, 162, 180, 198, 216, 234, 252]
   slo_satisfaction_threshold: 0.95
   max_drain_s: 120.0
+ddqn_fix_validation:
+  warmup_s: 5.0
+  measurement_s: 30.0
+  train_episodes: 16
+  scenarios: [static, combined]
+  load_ratios: [0.8, 1.0]
+  test_seed: 5252
+  collapse_top2_threshold: 0.80
+  network_window_fraction: [0.25, 0.55]
+  compute_window_fraction: [0.35, 0.65]
+ppo_minimal:
+  scenario: static
+  lambda_ref_rr: 180.0
+  load_ratio: 0.8
+  test_seed: 5252
+  warmup_s: 5.0
+  measurement_s: 30.0
+  collapse_top2_threshold: 0.80
+  collapse_violation_threshold: 0.95
+ppo_stochastic_diagnosis:
+  policy_sampling_seeds: [6101, 6102, 6103, 6104, 6105, 6106, 6107, 6108, 6109, 6110]
+  practical_probability_change: 0.01
+ppo_dynamic_diagnosis:
+  train_rollouts: 30
+  train_scenarios: [static, network, compute]
+  workload_seed_start: 30001
+  disturbance_seed_start: 40001
+  train_network_window: [2.0, 6.0]
+  train_compute_window: [2.0, 6.0]
+  test_workload_seed: 5252
+  test_disturbance_seed: 7300
+  test_network_window: [12.0, 22.0]
+  test_compute_window: [12.0, 22.0]
+  policy_sampling_seeds: [8101, 8102, 8103, 8104, 8105, 8106, 8107, 8108, 8109, 8110]
+  sensitivity_probability_threshold: 0.01
+supervised_probe:
+  lambda_ref_rr: 180.0
+  load_ratio: 0.8
+  trace_duration_s: 12.0
+  scenarios: [static, network, compute]
+  train_seeds: [12001, 12002, 12003, 12004, 12005, 12006]
+  validation_seeds: [13001, 13002]
+  test_seeds: [14001, 14002, 14003]
+  network_window: [3.0, 8.0]
+  compute_window: [3.0, 8.0]
+  learning_rate: 0.001
+  batch_size: 256
+  max_epochs: 30
+  validation_patience: 6
+  seed: 20260827
+  sensitivity_probability_threshold: 0.01
+  high_accuracy_threshold: 0.90
+  switch_success_threshold: 0.80
+nodewise_probe:
+  flat_probe_dir: outputs/supervised_probe
+  learning_rate: 0.001
+  batch_size: 256
+  max_epochs: 30
+  validation_patience: 6
+  seed: 20260827
+  shared_hidden_sizes: [128, 128]
+  significant_accuracy_gain: 0.02
+  significant_switch_gain: 0.05
+nodewise_ppo_combined_diagnosis:
+  load_ratios: [0.8, 1.0]
+  lambda_ref_rr: 180.0
+  workload_seed: 5252
+  disturbance_seed: 7300
+  disturbance_window: [12.0, 22.0]
+  policy_sampling_seeds: [8101, 8102, 8103, 8104, 8105, 8106, 8107, 8108, 8109, 8110]
+formal_nodewise_ppo:
+  lambda_ref_rr: 180.0
+  train_scenarios: [static, network, compute, combined]
+  train_load_ratios: [0.60, 0.80, 0.95, 1.00]
+  train_repeats_per_combination: 3
+  train_workload_seed_start: 60001
+  train_disturbance_seed_start: 70001
+  validation_repeats_per_combination: 2
+  validation_workload_seed_start: 80001
+  validation_disturbance_seed_start: 90001
+  train_network_window: [2.0, 6.0]
+  train_compute_window: [2.0, 6.0]
+  test_load_ratios: [0.60, 0.80, 0.95, 1.00, 1.10]
+  test_environment_seeds: [100001, 100002, 100003, 100004, 100005, 100006, 100007, 100008, 100009, 100010]
+  test_policy_sampling_seeds: [110001, 110002, 110003, 110004, 110005, 110006, 110007, 110008, 110009, 110010]
+  test_network_window: [45.0, 75.0]
+  test_compute_window: [50.0, 80.0]
+  msl_start_rate: 108.0
+  msl_step_rate: 18.0
+  msl_max_rate: 360.0
+  msl_environment_seeds: [120001, 120002, 120003, 120004, 120005, 120006, 120007, 120008, 120009, 120010]
+  msl_policy_sampling_seeds: [130001, 130002, 130003, 130004, 130005, 130006, 130007, 130008, 130009, 130010]
+  msl_monitor_interval_s: 1.0
+  msl_violation_threshold: 0.05
+  msl_normalized_queue_growth_threshold: 0.01

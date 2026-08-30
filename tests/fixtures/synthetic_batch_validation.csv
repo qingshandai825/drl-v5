@@ -1,0 +1,9 @@
+task_type,gpu_type,batch_size,base_service_time_s,source_type
+resnet,A100,1,0.010,synthetic_batch_validation
+resnet,A100,4,0.025,synthetic_batch_validation
+resnet,T4,1,0.020,synthetic_batch_validation
+resnet,T4,4,0.050,synthetic_batch_validation
+bert,A100,1,0.020,synthetic_batch_validation
+bert,A100,4,0.050,synthetic_batch_validation
+bert,T4,1,0.040,synthetic_batch_validation
+bert,T4,4,0.100,synthetic_batch_validation

@@ -24,7 +24,8 @@ class SchedulingEnv(gym.Env):
         dummy = {"task_type": next(iter(config["workload"]["task_mix"])), "normalized_slo": 1.0,
                  "center_network_delays": [0.0] * len(probe.centers),
                  "nodes": [{"gpu_type": n.gpu_type, "slowdown_factor": 1.0, "queue_depth": 0,
-                            "estimated_backlog": 0.0, "busy": False} for n in probe.nodes]}
+                            "committed_backlog": 0.0, "in_flight_count": 0,
+                            "busy": False} for n in probe.nodes]}
         size = len(self.encoder.encode(dummy))
         self.observation_space = gym.spaces.Box(-np.inf, np.inf, shape=(size,), dtype=np.float32)
 

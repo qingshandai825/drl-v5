@@ -6,6 +6,10 @@ benchmark_file: data/benchmark_profiles.csv
 compute_dynamics:
   normal_factor: 1.0
   busy_factor: 1.5
+batch:
+  enabled: false
+  max_batch_size: 4
+  efficiency_gain: 2.0
 reward:
   alpha: 1.0
   beta: 1.0
@@ -17,7 +21,7 @@ ddqn:
   learning_rate: 0.001
   gamma: 0.99
   batch_size: 64
-  replay_capacity: 50000
+  replay_capacity: 400000
   target_update_interval: 250
   epsilon_start: 1.0
   epsilon_end: 0.05
@@ -28,4 +32,24 @@ ddqn:
   train_seed_start: 1001
   validation_seed: 900001
   learning_frequency: 4
+  state_normalization:
+    network_delay_scale_s: 0.05
+    queue_depth_scale: 20.0
+    committed_backlog_scale_s: 0.20
   checkpoint: outputs/formal_v1/ddqn.pt
+ppo:
+  hidden_sizes: [128, 128]
+  learning_rate: 0.0003
+  rho: 1.0
+  gae_lambda: 0.95
+  gae_time_unit_s: 1.0
+  clip_range: 0.2
+  update_epochs: 6
+  minibatch_size: 256
+  value_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 0.5
+  train_rollouts: 24
+  rollout_duration_s: 8.0
+  bootstrap_margin_s: 1.0
+  train_seed_start: 20001

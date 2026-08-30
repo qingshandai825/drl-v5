@@ -1,0 +1,4 @@
+feature,cases,low_level,high_level,mean_low_probability,mean_high_probability,mean_signed_change,mean_absolute_change,mean_relative_change,expected_direction_ratio,expected_direction,practically_significant
+committed_backlog,1000,p10,p95,0.9698061639666558,0.012343726003885485,-0.9574624379627703,0.9574624379627703,-0.9876562739961146,0.996,True,True
+network_delay,1000,normal,disturbance,0.9556085732579231,0.053799518288718075,-0.9018090549692052,0.902149141548528,-0.9444609681355245,0.98,True,True
+slowdown_factor,1000,normal,disturbance,0.9549886710047721,0.12048886985601427,-0.8344998011487579,0.8344998011487579,-0.879511130104316,0.961,True,True

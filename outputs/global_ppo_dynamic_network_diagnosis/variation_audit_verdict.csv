@@ -1,0 +1,2 @@
+NETWORK_VARIATION_SUFFICIENT_FOR_LEARNING,training_trace_count,network_window_start_s,network_window_end_s,minimum_node_std_s,minimum_node_range_s,minimum_node_state_changes
+True,12,2.0,6.0,0.007449835705568122,0.02,8

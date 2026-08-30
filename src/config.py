@@ -30,17 +30,26 @@ def load_config(path: str | Path) -> dict:
     return cfg
 
 
-def benchmark_table(cfg: dict) -> dict[tuple[str, str], float]:
+def batch_benchmark_table(cfg: dict) -> dict[tuple[str, str, int], float]:
     frame = pd.read_csv(cfg["benchmark_file"])
-    frame = frame[frame.batch_size == 1]
-    if frame.empty:
-        raise ValueError("benchmark profile must contain batch_size=1 rows")
-    required = {"task_type", "gpu_type", "base_service_time_s", "source_type"}
+    required = {"task_type", "gpu_type", "batch_size", "base_service_time_s", "source_type"}
     if not required.issubset(frame.columns) or frame.source_type.isna().any():
-        raise ValueError("benchmark rows require service time and explicit source_type")
-    return {(str(r.task_type), str(r.gpu_type)): float(r.base_service_time_s) for r in frame.itertuples()}
+        raise ValueError("benchmark rows require batch size, service time, and explicit source_type")
+    if frame.empty or (frame.batch_size.astype(int) < 1).any():
+        raise ValueError("benchmark profile must contain positive batch_size rows")
+    return {(str(row.task_type), str(row.gpu_type), int(row.batch_size)):
+            float(row.base_service_time_s) for row in frame.itertuples()}
+
+
+def benchmark_table(cfg: dict) -> dict[tuple[str, str], float]:
+    profiles = batch_benchmark_table(cfg)
+    batch_one = {(task_type, gpu_type): service for
+                 (task_type, gpu_type, batch_size), service in profiles.items()
+                 if batch_size == 1}
+    if not batch_one:
+        raise ValueError("benchmark profile must contain batch_size=1 rows")
+    return batch_one
 
 
 def clone_config(cfg: dict) -> dict:
     return deepcopy(cfg)
-

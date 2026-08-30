@@ -1,0 +1,5 @@
+feature,greedy_switch_cases,original_probability_decrease_ratio,new_probability_increase_ratio,mlp_top1_switch_ratio,successful_switch_ratio
+committed_backlog,1500,1.0,1.0,0.9786666666666667,0.9786666666666667
+network_delay,1400,1.0,1.0,0.9921428571428571,0.9921428571428571
+slowdown_factor,1355,1.0,1.0,0.9845018450184502,0.9845018450184502
+all,4255,1.0,1.0,0.9849588719153937,0.9849588719153937

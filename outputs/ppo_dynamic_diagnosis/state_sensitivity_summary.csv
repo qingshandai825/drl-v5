@@ -1,0 +1,4 @@
+feature,low_intervention,low_value,low_probability,high_intervention,high_value,high_probability,probability_change,expected_decrease,practically_significant
+committed_backlog,p10,0.0,0.16133259236812592,p95,0.1074291791269727,0.15843626856803894,-0.002896323800086975,True,False
+network_delay,normal,0.015,0.16133259236812592,disturbance,0.035,0.16268578171730042,0.0013531893491744995,False,False
+slowdown_factor,normal,1.0,0.16133259236812592,disturbance,1.5,0.16554231941699982,0.004209727048873901,False,False

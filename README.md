@@ -51,3 +51,9 @@ matrix, runs the Maximum Sustainable Load sweep, and writes
 
 The earlier `outputs/smoke_compare*` directories use intentionally tiny load and
 are code-path smoke tests only; they are not performance evidence.
+
+## Current Research Status
+
+The current Global PPO architecture, frozen local controller, verified results,
+open Dynamic Network question, and diagnosis chain are summarized in
+[`docs/CURRENT_RESEARCH_STATUS.md`](docs/CURRENT_RESEARCH_STATUS.md).
