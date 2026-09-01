@@ -1,0 +1,18 @@
+feature_group,feature_name,source,available_at_decision_time,currently_in_ppo_obs,future_information,allowed,note
+IN_FLIGHT,inflight_resnet_count,live Task/ComputeNode fields at routing decision,True,False,False,True,
+IN_FLIGHT,inflight_bert_count,live Task/ComputeNode fields at routing decision,True,False,False,True,
+IN_FLIGHT,inflight_resnet_work,live Task/ComputeNode fields at routing decision,True,False,False,True,
+IN_FLIGHT,inflight_bert_work,live Task/ComputeNode fields at routing decision,True,False,False,True,
+SERVICE_RESIDUAL,service_resnet_count,live Task/ComputeNode fields at routing decision,True,False,False,True,
+SERVICE_RESIDUAL,service_bert_count,live Task/ComputeNode fields at routing decision,True,False,False,True,
+SERVICE_RESIDUAL,service_batch_size,live Task/ComputeNode fields at routing decision,True,False,False,True,
+SERVICE_RESIDUAL,exact_service_residual,live Task/ComputeNode fields at routing decision,True,True,False,True,
+QUEUE_DETAIL,queue_resnet_count,live Task/ComputeNode fields at routing decision,True,True,False,True,
+QUEUE_DETAIL,queue_bert_count,live Task/ComputeNode fields at routing decision,True,True,False,True,
+QUEUE_DETAIL,queue_age_mean,live Task/ComputeNode fields at routing decision,True,False,False,True,
+QUEUE_DETAIL,queue_age_max,live Task/ComputeNode fields at routing decision,True,False,False,True,
+QUEUE_DETAIL,queue_head_age,live Task/ComputeNode fields at routing decision,True,False,False,True,
+QUEUE_DETAIL,queue_prefix_run,live Task/ComputeNode fields at routing decision,True,False,False,True,
+BATCH_TIMER_DETAIL,batch_timer_not_present_under_frozen_opportunistic_semantics,live Task/ComputeNode fields at routing decision,True,False,False,True,constant zero/absent; no active-wait timer exists
+COMMITTED_BACKLOG_DETAIL,committed_resnet_work,live Task/ComputeNode fields at routing decision,True,False,False,True,
+COMMITTED_BACKLOG_DETAIL,committed_bert_work,live Task/ComputeNode fields at routing decision,True,False,False,True,

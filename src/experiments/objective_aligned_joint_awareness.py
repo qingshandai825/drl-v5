@@ -192,6 +192,7 @@ def collect_census(config, models, scenario: str) -> pd.DataFrame:
                 state = {"state_id": f"{scenario}-r{replica}-s{seed}-d{int(row.decision_index):05d}",
                     "scenario": scenario, "replica": replica, "seed": seed,
                     "decision_index": int(row.decision_index), "task_id": row.task_id,
+                    "chosen_action": chosen,
                     "task_type": row.task_type, "task_slo": float(row.task_slo),
                     "current_time": float(row.dispatch_time), "state_digest": row.state_digest,
                     "rng_state_digest": row.rng_state_digest, "greedy_action": int(row.greedy_action),

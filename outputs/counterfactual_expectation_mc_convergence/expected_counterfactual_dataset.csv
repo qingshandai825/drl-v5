@@ -1,0 +1,2 @@
+status,reason,highest_budget_reference_K,note
+NotReady,EXPECTED_TARGET_CONVERGED=False,32,"K32 is a finite-budget Monte Carlo reference, not mathematical ground truth"
