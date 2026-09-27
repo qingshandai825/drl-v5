@@ -1,0 +1,2 @@
+all_replicas_explosion_free,max_queue_le_1.5x_greedy,p99_le_1.25x_greedy,goodput_gt_greedy,violation_lt_greedy,intervention_rate_lt_15pct,GO,per_replica_explosion_free
+True,True,True,True,True,True,True,"{""1"": true, ""2"": true, ""3"": true}"

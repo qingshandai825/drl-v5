@@ -1,0 +1,5 @@
+arrival_rate,n_seeds,hybrid_gt_ba_goodput_count,hybrid_lt_ba_violation_count,p99_ratio_gt_1.25_count,queue_ratio_gt_1.5_count,intervention_gt_15pct_count,gate_loss_gt_5pct_count,worst_seed_by_goodput,worst_seed_by_p99
+240.0,10,10,10,0,0,0,0,160009,160009
+260.0,10,10,10,0,0,0,1,160009,160009
+280.0,10,10,10,0,0,2,2,160009,160009
+300.0,10,10,10,1,0,10,6,160009,160009
