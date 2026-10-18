@@ -1,0 +1,851 @@
+[
+  {
+    "query": "inference batching reinforcement learning",
+    "source": "OpenAlex",
+    "date": "2026-10-06",
+    "filters": {},
+    "sort": "relevance (default)",
+    "requested_limit": 10,
+    "source_url": "https://api.openalex.org/works?search=inference+batching+reinforcement+learning&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_location",
+    "meta": {
+      "count": 74893,
+      "db_response_time_ms": 125,
+      "page": 1,
+      "per_page": 10,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works where full text has (inference batching reinforcement learning)",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "fulltext.search",
+              "value": "inference batching reinforcement learning",
+              "operator": "has"
+            }
+          ]
+        },
+        "url": "/works?filter=fulltext.search:inference batching reinforcement learning&per_page=10"
+      },
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W2114586713",
+        "doi": null,
+        "title": "Contributions to Batch Mode Reinforcement Learning",
+        "publication_year": 2011,
+        "type": "dissertation",
+        "primary_location": {
+          "id": "pmh:oai:orbi.ulg.ac.be:2268/85194",
+          "is_oa": true,
+          "landing_page_url": "https://orbi.uliege.be/handle/2268/85194",
+          "pdf_url": "https://orbi.uliege.be/handle/2268/85194",
+          "source": {
+            "id": "https://openalex.org/S4306401300",
+            "display_name": "ORBi (University of Liège)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I157674565",
+            "host_organization_name": "University of Liège",
+            "host_organization_lineage": [
+              "https://openalex.org/I157674565"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "other-oa",
+          "license_id": "https://openalex.org/licenses/other-oa",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "http://purl.org/coar/resource_type/c_db06"
+        }
+      },
+      {
+        "id": "https://openalex.org/W3191746168",
+        "doi": "https://doi.org/10.1080/01621459.2022.2096620",
+        "title": "Online Bootstrap Inference For Policy Evaluation In Reinforcement Learning",
+        "publication_year": 2022,
+        "type": "article",
+        "primary_location": {
+          "id": "doi:10.1080/01621459.2022.2096620",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1080/01621459.2022.2096620",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4394736638",
+            "display_name": "Journal of the American Statistical Association",
+            "issn_l": "0162-1459",
+            "issn": [
+              "0162-1459",
+              "1537-274X"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "listed_in": [
+              "abdc-a-star",
+              "cwts-core",
+              "doyens",
+              "jufo-3",
+              "ki-jl-3",
+              "norway-2"
+            ],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of the American Statistical Association",
+          "raw_type": "journal-article"
+        }
+      },
+      {
+        "id": "https://openalex.org/W4414338642",
+        "doi": "https://doi.org/10.63282/3050-9262.ijaidsml-v4i4p109",
+        "title": "Reinforcement Learning for Intelligent Batching in Production Pipelines",
+        "publication_year": 2022,
+        "type": "article",
+        "primary_location": {
+          "id": "doi:10.63282/3050-9262.ijaidsml-v4i4p109",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.63282/3050-9262.ijaidsml-v4i4p109",
+          "pdf_url": "https://ijaidsml.org/index.php/ijaidsml/article/download/253/231",
+          "source": {
+            "id": "https://openalex.org/S5407047515",
+            "display_name": "International Journal of Artificial Intelligence Data Science and Machine Learning",
+            "issn_l": "3050-9254",
+            "issn": [
+              "3050-9254",
+              "3050-9262"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "journal"
+          },
+          "license": "cc-by-nc",
+          "license_id": "https://openalex.org/licenses/cc-by-nc",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "International Journal of Artificial Intelligence, Data Science, and Machine Learning",
+          "raw_type": "journal-article"
+        }
+      },
+      {
+        "id": "https://openalex.org/W4311035298",
+        "doi": "https://doi.org/10.48550/arxiv.2108.03706",
+        "title": "Online Bootstrap Inference For Policy Evaluation in Reinforcement Learning",
+        "publication_year": 2021,
+        "type": "preprint",
+        "primary_location": {
+          "id": "pmh:oai:arXiv.org:2108.03706",
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/2108.03706",
+          "pdf_url": "https://arxiv.org/pdf/2108.03706",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        }
+      },
+      {
+        "id": "https://openalex.org/W3103605161",
+        "doi": "https://doi.org/10.48550/arxiv.1909.11373",
+        "title": "Multi-task Batch Reinforcement Learning with Metric Learning",
+        "publication_year": 2019,
+        "type": "preprint",
+        "primary_location": {
+          "id": "pmh:oai:arXiv.org:1909.11373",
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/1909.11373",
+          "pdf_url": "https://arxiv.org/pdf/1909.11373",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        }
+      },
+      {
+        "id": "https://openalex.org/W4394459967",
+        "doi": "https://doi.org/10.6084/m9.figshare.20231503",
+        "title": "Online Bootstrap Inference For Policy Evaluation In Reinforcement Learning",
+        "publication_year": 2022,
+        "type": "dataset",
+        "primary_location": {
+          "id": "doi:10.6084/m9.figshare.20231503",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.6084/m9.figshare.20231503",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4377196282",
+            "display_name": "Figshare",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I4210132348",
+            "host_organization_name": "Figshare (United Kingdom)",
+            "host_organization_lineage": [
+              "https://openalex.org/I4210132348"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": null,
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "Dataset"
+        }
+      },
+      {
+        "id": "https://openalex.org/W3100366369",
+        "doi": "https://doi.org/10.1561/2200000071",
+        "title": "An Introduction to Deep Reinforcement Learning",
+        "publication_year": 2018,
+        "type": "article",
+        "primary_location": {
+          "id": "doi:10.1561/2200000071",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1561/2200000071",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4210188176",
+            "display_name": "Foundations and Trends® in Machine Learning",
+            "issn_l": "1935-8237",
+            "issn": [
+              "1935-8237",
+              "1935-8245"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "listed_in": [
+              "cwts-core",
+              "jufo-3"
+            ],
+            "host_organization": "https://openalex.org/P4310318575",
+            "host_organization_name": "Now Publishers",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310318575",
+              "https://openalex.org/P4310319811"
+            ],
+            "host_organization_lineage_names": [
+              "Now Publishers",
+              "Emerald Publishing Limited"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Foundations and Trends® in Machine Learning",
+          "raw_type": "journal-article"
+        }
+      },
+      {
+        "id": "https://openalex.org/W3121702453",
+        "doi": "https://doi.org/10.48550/arxiv.2103.07013",
+        "title": "Large Batch Simulation for Deep Reinforcement Learning",
+        "publication_year": 2021,
+        "type": "preprint",
+        "primary_location": {
+          "id": "pmh:oai:arXiv.org:2103.07013",
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/2103.07013",
+          "pdf_url": "https://arxiv.org/pdf/2103.07013",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        }
+      },
+      {
+        "id": "https://openalex.org/W4224220194",
+        "doi": "https://doi.org/10.1016/j.neunet.2022.03.037",
+        "title": "Deep learning, reinforcement learning, and world models",
+        "publication_year": 2022,
+        "type": "article",
+        "primary_location": {
+          "id": "doi:10.1016/j.neunet.2022.03.037",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1016/j.neunet.2022.03.037",
+          "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0893608022001150/pdf",
+          "source": {
+            "id": "https://openalex.org/S123019304",
+            "display_name": "Neural Networks",
+            "issn_l": "0893-6080",
+            "issn": [
+              "0893-6080",
+              "1879-2782"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "listed_in": [
+              "cwts-core",
+              "doyens",
+              "erih-plus",
+              "jufo-3",
+              "ki-jl-1",
+              "medline",
+              "norway-2"
+            ],
+            "host_organization": "https://openalex.org/P4310320990",
+            "host_organization_name": "Elsevier BV",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320990"
+            ],
+            "host_organization_lineage_names": [
+              "Elsevier BV"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by-nc-nd",
+          "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Neural Networks",
+          "raw_type": "journal-article"
+        }
+      },
+      {
+        "id": "https://openalex.org/W4413360841",
+        "doi": "https://doi.org/10.1109/cloud67622.2025.00054",
+        "title": "DNN-Adapt: Reinforcement Learning-Based Hybrid Batching for Efficient DNN Serving",
+        "publication_year": 2025,
+        "type": "conference-paper",
+        "primary_location": {
+          "id": "doi:10.1109/cloud67622.2025.00054",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1109/cloud67622.2025.00054",
+          "pdf_url": null,
+          "source": null,
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "2025 IEEE 18th International Conference on Cloud Computing (CLOUD)",
+          "raw_type": "proceedings-article"
+        }
+      }
+    ]
+  },
+  {
+    "query": "heterogeneous inference serving",
+    "source": "OpenAlex",
+    "date": "2026-10-06",
+    "filters": {
+      "from_publication_date": "2024-01-01",
+      "to_publication_date": "2026-10-06"
+    },
+    "sort": "relevance (default)",
+    "requested_limit": 10,
+    "source_url": "https://api.openalex.org/works?search=heterogeneous+inference+serving&per-page=10&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Ctype%2Cprimary_location&filter=from_publication_date%3A2024-01-01%2Cto_publication_date%3A2026-10-06",
+    "meta": {
+      "count": 43319,
+      "db_response_time_ms": 78,
+      "page": 1,
+      "per_page": 10,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works where date >= (2024-01-01)\n  and full text has (heterogeneous inference serving)\n  and date <= (2026-10-06)",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "from_publication_date",
+              "value": "2024-01-01"
+            },
+            {
+              "column_id": "fulltext.search",
+              "value": "heterogeneous inference serving",
+              "operator": "has"
+            },
+            {
+              "column_id": "to_publication_date",
+              "value": "2026-10-06"
+            }
+          ]
+        },
+        "url": "/works?filter=from_publication_date:2024-01-01,fulltext.search:heterogeneous inference serving,to_publication_date:2026-10-06&per_page=10"
+      },
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W4414898558",
+        "doi": "https://doi.org/10.1109/cluster59342.2025.11186468",
+        "title": "Scalable and Fast Inference Serving via Hybrid Communication Scheduling on Heterogeneous Networks",
+        "publication_year": 2025,
+        "type": "conference-paper",
+        "primary_location": {
+          "id": "doi:10.1109/cluster59342.2025.11186468",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1109/cluster59342.2025.11186468",
+          "pdf_url": null,
+          "source": null,
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "2025 IEEE International Conference on Cluster Computing (CLUSTER)",
+          "raw_type": "proceedings-article"
+        }
+      },
+      {
+        "id": "https://openalex.org/W7163217967",
+        "doi": "https://doi.org/10.1007/978-981-95-9615-7_29",
+        "title": "MHP-SERVE: Mobile Heterogeneous Parallel Serving for LoRA Inference",
+        "publication_year": 2026,
+        "type": "conference-paper",
+        "primary_location": {
+          "id": "doi:10.1007/978-981-95-9615-7_29",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1007/978-981-95-9615-7_29",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S2764900261",
+            "display_name": "Communications in computer and information science",
+            "issn_l": "1865-0929",
+            "issn": [
+              "1865-0929",
+              "1865-0937"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "listed_in": [
+              "cwts-core",
+              "jufo-1",
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/P4310319900",
+            "host_organization_name": "Springer Science+Business Media",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319900",
+              "https://openalex.org/P4310319965"
+            ],
+            "host_organization_lineage_names": [
+              "Springer Science+Business Media",
+              "Springer Nature"
+            ],
+            "type": "book series"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Communications in Computer and Information Science",
+          "raw_type": "book-chapter"
+        }
+      },
+      {
+        "id": "https://openalex.org/W4416949678",
+        "doi": "https://doi.org/10.48550/arxiv.2511.22880",
+        "title": "Serving Heterogeneous LoRA Adapters in Distributed LLM Inference Systems",
+        "publication_year": 2025,
+        "type": "preprint",
+        "primary_location": {
+          "id": "pmh:oai:arXiv.org:2511.22880",
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/2511.22880",
+          "pdf_url": "https://arxiv.org/pdf/2511.22880",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        }
+      },
+      {
+        "id": "https://openalex.org/W7161704933",
+        "doi": "https://doi.org/10.48550/arxiv.2605.16867",
+        "title": "GoodServe: Towards High-Goodput Serving of Agentic LLM Inferences over Heterogeneous Resources",
+        "publication_year": 2026,
+        "type": "preprint",
+        "primary_location": {
+          "id": "pmh:oai:arXiv.org:2605.16867",
+          "is_oa": true,
+          "landing_page_url": "https://arxiv.org/abs/2605.16867",
+          "pdf_url": "https://arxiv.org/pdf/2605.16867",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        }
+      },
+      {
+        "id": "https://openalex.org/W7166693320",
+        "doi": "https://doi.org/10.48550/arxiv.2606.29708",
+        "title": "Demystifying the Design Space and Best Practices for Heterogeneous LLM Inference and Serving",
+        "publication_year": 2026,
+        "type": "preprint",
+        "primary_location": {
+          "id": "pmh:oai:arXiv.org:2606.29708",
+          "is_oa": true,
+          "landing_page_url": "https://arxiv.org/abs/2606.29708",
+          "pdf_url": "https://arxiv.org/pdf/2606.29708",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        }
+      },
+      {
+        "id": "https://openalex.org/W7136125456",
+        "doi": "https://doi.org/10.1109/icicse66971.2025.11430117",
+        "title": "SwiftServe: Efficient Disaggregated LLM Inference Serving via Hierarchical Max-Flow in Heterogeneous GPUs and Network",
+        "publication_year": 2025,
+        "type": "conference-paper",
+        "primary_location": {
+          "id": "doi:10.1109/icicse66971.2025.11430117",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1109/icicse66971.2025.11430117",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S7407087703",
+            "display_name": "International Conference on Information Communication and Software Engineering (ICICSE)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "conference"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "2025 5th International Conference on Information Communication and Software Engineering (ICICSE)",
+          "raw_type": "proceedings-article"
+        }
+      },
+      {
+        "id": "https://openalex.org/W4416608652",
+        "doi": "https://doi.org/10.48550/arxiv.2505.23022",
+        "title": "Scorpio: Serving Right Requests at the Right Time for Heterogeneous SLOs in LLM Inference",
+        "publication_year": 2025,
+        "type": "preprint",
+        "primary_location": {
+          "id": "pmh:oai:arXiv.org:2505.23022",
+          "is_oa": true,
+          "landing_page_url": "https://arxiv.org/abs/2505.23022",
+          "pdf_url": "https://arxiv.org/pdf/2505.23022",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv (Cornell University)",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        }
+      },
+      {
+        "id": "https://openalex.org/W4409537475",
+        "doi": "https://doi.org/10.1145/3727200.3727217",
+        "title": "Offline Energy-Optimal LLM Serving: Workload-Based Energy Models for LLM Inference on Heterogeneous Systems",
+        "publication_year": 2024,
+        "type": "article",
+        "primary_location": {
+          "id": "doi:10.1145/3727200.3727217",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1145/3727200.3727217",
+          "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3727200.3727217",
+          "source": {
+            "id": "https://openalex.org/S4210223547",
+            "display_name": "ACM SIGEnergy Energy Informatics Review",
+            "issn_l": "2770-5331",
+            "issn": [
+              "2770-5331"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "listed_in": [
+              "cwts-core",
+              "jufo-1"
+            ],
+            "host_organization": "https://openalex.org/P4310319798",
+            "host_organization_name": "Association for Computing Machinery",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319798"
+            ],
+            "host_organization_lineage_names": [
+              "Association for Computing Machinery"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "ACM SIGEnergy Energy Informatics Review",
+          "raw_type": "journal-article"
+        }
+      },
+      {
+        "id": "https://openalex.org/W7214772088",
+        "doi": "https://doi.org/10.2139/ssrn.7540536",
+        "title": "Heterogeneous Co-Serving: A Functional Division-of-Labor Architecture for LLM Inference-Training on Edge Computing",
+        "publication_year": 2026,
+        "type": "preprint",
+        "primary_location": {
+          "id": "doi:10.2139/ssrn.7540536",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.2139/ssrn.7540536",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4210172589",
+            "display_name": "SSRN Electronic Journal",
+            "issn_l": "1556-5068",
+            "issn": [
+              "1556-5068"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I1318003438",
+            "host_organization_name": "RELX Group (Netherlands)",
+            "host_organization_lineage": [
+              "https://openalex.org/I1318003438"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "acceptedVersion",
+          "is_accepted": true,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "posted-content"
+        }
+      },
+      {
+        "id": "https://openalex.org/W7168102043",
+        "doi": "https://doi.org/10.5281/zenodo.21323879",
+        "title": "KAIROS: SLO-Aware Scheduling and a Benchmark for Multi-Tenant LLM Inference Serving under Bursty, Heterogeneous Load",
+        "publication_year": 2026,
+        "type": "preprint",
+        "primary_location": {
+          "id": "doi:10.5281/zenodo.21323879",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.5281/zenodo.21323879",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306400562",
+            "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I67311998",
+            "host_organization_name": "European Organization for Nuclear Research",
+            "host_organization_lineage": [
+              "https://openalex.org/I67311998"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": null,
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "Preprint"
+        }
+      }
+    ]
+  }
+]

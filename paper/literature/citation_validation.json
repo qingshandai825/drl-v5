@@ -1,0 +1,39 @@
+{
+  "filepath": "paper/literature/references.bib",
+  "total_entries": 17,
+  "valid_entries": 17,
+  "errors": [],
+  "warnings": [
+    {
+      "type": "missing_recommended_field",
+      "field": "pages",
+      "severity": "medium",
+      "message": "Entry Schulman2016high: Missing recommended field \"pages\"",
+      "entry": "Schulman2016high"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "pages",
+      "severity": "medium",
+      "message": "Entry Alshiekh2018safe: Missing recommended field \"pages\"",
+      "entry": "Alshiekh2018safe"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "isbn",
+      "severity": "medium",
+      "message": "Entry Neely2010stochastic: Missing recommended field \"isbn\"",
+      "entry": "Neely2010stochastic"
+    }
+  ],
+  "duplicates": [],
+  "venue_standard_checked": null,
+  "min_count_checked": null,
+  "manuscript_results": {
+    "checked": false,
+    "manuscript_filepath": null,
+    "cited_keys": [],
+    "missing_keys": [],
+    "unused_keys": []
+  }
+}

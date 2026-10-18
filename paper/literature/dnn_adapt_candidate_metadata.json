@@ -1,0 +1,279 @@
+{
+  "checked": "2026-10-06",
+  "status": "METADATA_ONLY",
+  "source": "https://api.crossref.org/works/10.1109%2FCLOUD67622.2025.00054",
+  "raw": {
+    "indexed": {
+      "date-parts": [
+        [
+          2025,
+          8,
+          21
+        ]
+      ],
+      "date-time": "2025-08-21T18:48:49Z",
+      "timestamp": 1755802129693,
+      "version": "3.44.0"
+    },
+    "reference-count": 10,
+    "publisher": "IEEE",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              7,
+              7
+            ]
+          ],
+          "date-time": "2025-07-07T00:00:00Z",
+          "timestamp": 1751846400000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-029"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              7,
+              7
+            ]
+          ],
+          "date-time": "2025-07-07T00:00:00Z",
+          "timestamp": 1751846400000
+        },
+        "content-version": "stm-asf",
+        "delay-in-days": 0,
+        "URL": "https://doi.org/10.15223/policy-037"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          7
+        ]
+      ]
+    },
+    "DOI": "10.1109/cloud67622.2025.00054",
+    "type": "proceedings-article",
+    "created": {
+      "date-parts": [
+        [
+          2025,
+          8,
+          20
+        ]
+      ],
+      "date-time": "2025-08-20T18:28:55Z",
+      "timestamp": 1755714535000
+    },
+    "page": "451-453",
+    "source": "Crossref",
+    "is-referenced-by-count": 0,
+    "title": [
+      "DNN-Adapt: Reinforcement Learning-Based Hybrid Batching for Efficient DNN Serving"
+    ],
+    "prefix": "10.1109",
+    "author": [
+      {
+        "given": "Milind",
+        "family": "Varma",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of California, Santa Cruz,Department of Computer Science,Santa Cruz,USA"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Sai Venkat",
+        "family": "Malreddy",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of California, Santa Cruz,Department of Computer Science,Santa Cruz,USA"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Liting",
+        "family": "Hu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of California, Santa Cruz,Department of Computer Science,Santa Cruz,USA"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "member": "263",
+    "reference": [
+      {
+        "volume-title": "Serving dnns like clockwork: Performance predictability from the bottom up",
+        "year": "2020",
+        "author": "Gujarati",
+        "key": "ref1"
+      },
+      {
+        "key": "ref2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3341301.3359658"
+      },
+      {
+        "key": "ref3",
+        "first-page": "947",
+        "article-title": "USHER: Holistic interference avoidance for resource optimized ML inference",
+        "volume-title": "18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)",
+        "author": "Shubha",
+        "year": "2024"
+      },
+      {
+        "volume-title": "Proximal policy optimization algorithms",
+        "year": "2017",
+        "author": "Schulman",
+        "key": "ref4"
+      },
+      {
+        "key": "ref5",
+        "first-page": "265",
+        "article-title": "Tensorflow: a system for large-scale machine learning",
+        "volume-title": "Proceedings of the 12th USENIX Conference on Operating Systems Design and Implementation",
+        "author": "Abadi",
+        "year": "2016"
+      },
+      {
+        "article-title": "Torchserve",
+        "volume-title": "PyTorch Team",
+        "year": "2020",
+        "key": "ref6"
+      },
+      {
+        "key": "ref7",
+        "first-page": "613",
+        "article-title": "Clipper: a low-latency online prediction serving system",
+        "volume-title": "Proceedings of the 14th USENIX Conference on Networked Systems Design and Implementation",
+        "author": "Crankshaw",
+        "year": "2017"
+      },
+      {
+        "key": "ref8",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3005745.3005750"
+      },
+      {
+        "key": "ref9",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.14778/3342263.3342644"
+      },
+      {
+        "key": "ref10",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3098822.3098843"
+      }
+    ],
+    "event": {
+      "name": "2025 IEEE 18th International Conference on Cloud Computing (CLOUD)",
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            7,
+            7
+          ]
+        ]
+      },
+      "location": "Helsinki, Finland",
+      "end": {
+        "date-parts": [
+          [
+            2025,
+            7,
+            12
+          ]
+        ]
+      }
+    },
+    "container-title": [
+      "2025 IEEE 18th International Conference on Cloud Computing (CLOUD)"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx8/11120532/11120459/11120468.pdf?arnumber=11120468",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          8,
+          21
+        ]
+      ],
+      "date-time": "2025-08-21T05:32:00Z",
+      "timestamp": 1755754320000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/11120468/"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          7
+        ]
+      ]
+    },
+    "references-count": 10,
+    "URL": "https://doi.org/10.1109/cloud67622.2025.00054",
+    "relation": {},
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          7
+        ]
+      ]
+    }
+  }
+}
