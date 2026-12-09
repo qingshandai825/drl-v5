@@ -827,7 +827,7 @@ def _report(output: Path, raw: pd.DataFrame, per_seed: pd.DataFrame,
 
 {verdict}
 
-**Overall GO = {overall}** (all four loads pass the pre-registered criteria).
+**Overall GO = {overall}** (requires all four loads to pass the pre-registered criteria).
 
 ## Frozen protocol
 

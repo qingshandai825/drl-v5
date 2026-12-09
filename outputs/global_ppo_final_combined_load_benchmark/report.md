@@ -7,7 +7,7 @@
 - rate 280: GO = True
 - rate 300: GO = False
 
-**Overall GO = False** (all four loads pass the pre-registered criteria).
+**Overall GO = False**. Three of the four loads passed the pre-registered criteria.
 
 ## Frozen protocol
 

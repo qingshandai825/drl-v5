@@ -54,6 +54,19 @@ are code-path smoke tests only; they are not performance evidence.
 
 ## Current Research Status
 
-The current Global PPO hybrid architecture, safety gate, verified multi-load
-results and failure boundary, diagnosis chain, and paper progress are summarized in
-[`docs/CURRENT_RESEARCH_STATUS.md`](docs/CURRENT_RESEARCH_STATUS.md).
+The formal scheduler combines a frozen Static-260 Global PPO policy, a backlog
+gate applied at inference, and fixed local batch reordering. The
+[research status](docs/CURRENT_RESEARCH_STATUS.md) summarizes the evidence and
+open questions.
+
+- [Formal Combined benchmark](outputs/global_ppo_final_combined_load_benchmark/report.md)
+  covers four arrival rates and records the 300 tasks/s failure boundary.
+- [Static versus dynamic training](outputs/global_ppo_dynamic_response/report.md)
+  compares frozen training replicas across four test scenarios and probes routing
+  responses to network and compute changes.
+- [Checkpoint selection and gate ablations](outputs/global_ppo_checkpoint_selection/report.md)
+  compare both training regimes and a heuristic with the same gate on paired
+  Combined-260 holdout traces.
+
+The reports include reproduction commands and checkpoint hashes. Checkpoint
+weights and detailed per-run traces are local artifacts.
