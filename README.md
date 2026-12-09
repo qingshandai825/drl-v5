@@ -54,6 +54,6 @@ are code-path smoke tests only; they are not performance evidence.
 
 ## Current Research Status
 
-The current Global PPO architecture, frozen local controller, verified results,
-open Dynamic Network question, and diagnosis chain are summarized in
+The current Global PPO hybrid architecture, safety gate, verified multi-load
+results and failure boundary, diagnosis chain, and paper progress are summarized in
 [`docs/CURRENT_RESEARCH_STATUS.md`](docs/CURRENT_RESEARCH_STATUS.md).
