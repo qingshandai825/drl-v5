@@ -1,0 +1,73 @@
+{
+  "rate": 260.0,
+  "scenario": "combined",
+  "warmup_s": 5,
+  "measurement_s": 20,
+  "windows": {
+    "network": [
+      8.0,
+      16.0
+    ],
+    "compute": [
+      8.0,
+      16.0
+    ]
+  },
+  "training_seed_start": 78001,
+  "candidate_rollouts": [
+    6,
+    12,
+    18,
+    24,
+    30,
+    36,
+    42,
+    48,
+    54,
+    60,
+    66,
+    72
+  ],
+  "validation_seeds": [
+    181101,
+    181102,
+    181103,
+    181104,
+    181105,
+    181106
+  ],
+  "test_seeds": [
+    181201,
+    181202,
+    181203,
+    181204,
+    181205,
+    181206,
+    181207,
+    181208,
+    181209,
+    181210
+  ],
+  "tail_event": "P99 >= 1 second or max queue >= 50",
+  "selection": "zero tail events, then max full-window goodput, then lower mean P99, then earlier rollout",
+  "ppo": {
+    "hidden_sizes": [
+      128,
+      128
+    ],
+    "learning_rate": 0.0006,
+    "rho": 1.0,
+    "gae_lambda": 0.95,
+    "gae_time_unit_s": 1.0,
+    "clip_range": 0.2,
+    "update_epochs": 6,
+    "minibatch_size": 256,
+    "value_coef": 0.5,
+    "entropy_coef": 0.0025,
+    "max_grad_norm": 0.5,
+    "train_rollouts": 24,
+    "rollout_duration_s": 8.0,
+    "bootstrap_margin_s": 1.0,
+    "train_seed_start": 20001
+  }
+}

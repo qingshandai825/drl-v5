@@ -32,3 +32,5 @@ outputs/**
 !outputs/**/*aggregate*.csv
 !outputs/**/replica_manifest.csv
 !outputs/**/gradient_clipping_implementation_audit.csv
+!outputs/global_ppo_checkpoint_selection/protocol.json
+!outputs/global_ppo_checkpoint_selection/historical_grid/protocol.json

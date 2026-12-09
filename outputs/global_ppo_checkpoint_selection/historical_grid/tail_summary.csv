@@ -1,0 +1,12 @@
+train,policy,replica,runs,second_level_p99,queue_explosions,worst_p99,worst_queue
+combined_train,historical72,1,10,0,0,0.18256611031629844,10.0
+combined_train,historical72,2,10,0,0,0.20339904602451142,9.0
+combined_train,historical72,3,10,9,9,10.755086372163277,531.0
+combined_train,selected,1,10,0,0,0.18256611031629844,10.0
+combined_train,selected,2,10,0,0,0.20339904602451142,9.0
+static_train,historical72,1,10,0,0,0.22172817975051057,21.0
+static_train,historical72,2,10,0,0,0.18829511452975883,9.0
+static_train,historical72,3,10,0,0,0.17963539555738253,8.0
+static_train,selected,1,10,0,0,0.22172817975051057,21.0
+static_train,selected,2,10,0,0,0.18829511452975883,9.0
+static_train,selected,3,10,0,0,0.17963539555738253,8.0

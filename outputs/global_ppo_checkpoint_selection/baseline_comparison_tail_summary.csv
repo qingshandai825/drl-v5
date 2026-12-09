@@ -1,0 +1,10 @@
+policy,runs,p99_ge_1s,max_queue_ge_50
+batch_aware_greedy,10,0,0
+batch_aware_greedy_gate,10,0,0
+combined_ppo,30,1,1
+combined_ppo_gate,30,0,0
+greedy,10,0,0
+least_queue,10,0,0
+round_robin,10,10,10
+static_ppo,30,0,0
+static_ppo_gate,30,0,0
