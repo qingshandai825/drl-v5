@@ -1,0 +1,5 @@
+replica,pilot_split_mean_flip,split_mean_flip,pooled_flip,replicated_flip,replicated_same_order,shift_positive,shift_negative
+1,1,1,0,0,1,0,0
+2,1,0,0,0,0,0,0
+3,3,0,0,0,0,0,0
+all,5,1,0,0,1,0,0

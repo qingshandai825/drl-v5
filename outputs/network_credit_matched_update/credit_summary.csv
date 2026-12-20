@@ -1,0 +1,16 @@
+scenario,window,states,median_abs_paired_mean,split_mean_agreement,split_interval_agreement,gae_agrees_split_mean,gae_agrees_split_interval,independent_reference_states,gae_agrees_independent_reference,batch_1_agrees_independent_reference
+combined,return_20ms,36,3.419096931620014e-08,0,0,0,0,0,0,0
+network,return_20ms,36,2.8847566961934246e-08,0,0,0,0,0,0,0
+static,return_20ms,36,3.0010053522072644e-08,0,0,0,0,0,0,0
+combined,return_100ms,36,0.055973491886497556,14,1,6,0,3,0,3
+network,return_100ms,36,0.008686813720413675,1,0,0,0,0,0,0
+static,return_100ms,36,0.009160671405352275,2,1,1,0,1,0,1
+combined,return_300ms,36,0.2529129807349927,19,0,9,0,3,2,2
+network,return_300ms,36,0.061628665301293226,8,0,3,0,0,0,0
+static,return_300ms,36,0.06247495395343883,12,0,2,0,1,1,0
+combined,return_600ms,36,0.23032577532583104,21,0,10,0,1,1,1
+network,return_600ms,36,0.07511095483323957,7,0,4,0,0,0,0
+static,return_600ms,36,0.1210801552112542,11,0,2,0,0,0,0
+combined,boot_600ms,36,0.29490990328549055,23,0,12,0,1,1,1
+network,boot_600ms,36,0.0730100849416494,7,0,4,0,0,0,0
+static,boot_600ms,36,0.12502236224664315,13,0,4,0,1,1,1

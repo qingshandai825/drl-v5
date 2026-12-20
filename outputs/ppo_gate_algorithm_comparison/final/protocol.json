@@ -1,0 +1,543 @@
+{
+  "train_scenario": "static",
+  "train_rate": 260.0,
+  "train_seed_start": 78001,
+  "rollouts": 72,
+  "replicas": [
+    1,
+    2,
+    3
+  ],
+  "test_scenario": "combined",
+  "test_rates": [
+    240.0,
+    260.0,
+    280.0,
+    300.0
+  ],
+  "test_seeds": [
+    211001,
+    211002,
+    211003,
+    211004,
+    211005,
+    211006,
+    211007,
+    211008,
+    211009,
+    211010
+  ],
+  "a2c_steps": 64,
+  "config": {
+    "seed": 42,
+    "topology_file": "configs/topology.yaml",
+    "workload_file": "configs/workload.yaml",
+    "experiment_file": "configs/experiment.yaml",
+    "benchmark_file": "D:\\java\\develop\\drl-v5\\data\\benchmark_profiles.csv",
+    "compute_dynamics": {
+      "normal_factor": 1.0,
+      "busy_factor": 1.5
+    },
+    "batch": {
+      "enabled": true,
+      "max_batch_size": 4,
+      "efficiency_gain": 2.0
+    },
+    "reward": {
+      "alpha": 1.0,
+      "beta": 1.0
+    },
+    "reference_load": {
+      "lambda_ref_rr": 180.0,
+      "tolerance": 1e-09
+    },
+    "ddqn": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "learning_rate": 0.001,
+      "gamma": 0.99,
+      "batch_size": 64,
+      "replay_capacity": 400000,
+      "target_update_interval": 250,
+      "epsilon_start": 1.0,
+      "epsilon_end": 0.05,
+      "epsilon_decay_fraction": 0.9,
+      "train_episodes": 16,
+      "train_load_ratios": [
+        0.6,
+        0.8,
+        0.95,
+        1.0
+      ],
+      "train_scenarios": [
+        "static",
+        "network",
+        "compute",
+        "combined"
+      ],
+      "train_seed_start": 1001,
+      "validation_seed": 900001,
+      "learning_frequency": 4,
+      "state_normalization": {
+        "network_delay_scale_s": 0.05,
+        "queue_depth_scale": 20.0,
+        "committed_backlog_scale_s": 0.2
+      },
+      "checkpoint": "outputs/formal_v1/ddqn.pt"
+    },
+    "ppo": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "learning_rate": 0.0006,
+      "rho": 1.0,
+      "gae_lambda": 0.95,
+      "gae_time_unit_s": 1.0,
+      "clip_range": 0.2,
+      "update_epochs": 6,
+      "minibatch_size": 256,
+      "value_coef": 0.5,
+      "entropy_coef": 0.0025,
+      "max_grad_norm": 0.5,
+      "train_rollouts": 24,
+      "rollout_duration_s": 8.0,
+      "bootstrap_margin_s": 1.0,
+      "train_seed_start": 20001
+    },
+    "topology": {
+      "centers": [
+        {
+          "center_id": "C1",
+          "base_network_delay_s": 0.005,
+          "nodes": [
+            {
+              "node_id": "N1",
+              "gpu_type": "A100",
+              "supported_task_types": [
+                "resnet",
+                "bert"
+              ]
+            },
+            {
+              "node_id": "N2",
+              "gpu_type": "A100",
+              "supported_task_types": [
+                "resnet",
+                "bert"
+              ]
+            },
+            {
+              "node_id": "N3",
+              "gpu_type": "T4",
+              "supported_task_types": [
+                "resnet",
+                "bert"
+              ]
+            }
+          ]
+        },
+        {
+          "center_id": "C2",
+          "base_network_delay_s": 0.015,
+          "nodes": [
+            {
+              "node_id": "N4",
+              "gpu_type": "A100",
+              "supported_task_types": [
+                "resnet",
+                "bert"
+              ]
+            },
+            {
+              "node_id": "N5",
+              "gpu_type": "T4",
+              "supported_task_types": [
+                "resnet",
+                "bert"
+              ]
+            },
+            {
+              "node_id": "N6",
+              "gpu_type": "T4",
+              "supported_task_types": [
+                "resnet",
+                "bert"
+              ]
+            }
+          ]
+        },
+        {
+          "center_id": "C3",
+          "base_network_delay_s": 0.03,
+          "nodes": [
+            {
+              "node_id": "N7",
+              "gpu_type": "A100",
+              "supported_task_types": [
+                "resnet",
+                "bert"
+              ]
+            },
+            {
+              "node_id": "N8",
+              "gpu_type": "T4",
+              "supported_task_types": [
+                "resnet",
+                "bert"
+              ]
+            },
+            {
+              "node_id": "N9",
+              "gpu_type": "T4",
+              "supported_task_types": [
+                "resnet",
+                "bert"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "workload": {
+      "arrival_rate": 60.0,
+      "task_mix": {
+        "resnet": 0.6,
+        "bert": 0.4
+      },
+      "slo_s": {
+        "resnet": 0.1,
+        "bert": 0.18
+      }
+    },
+    "experiment": {
+      "warmup_s": 20.0,
+      "measurement_s": 120.0,
+      "drain_until_empty": true,
+      "rr_reference_scan": {
+        "rates": [
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          150,
+          180,
+          220,
+          260
+        ],
+        "queue_wait_growth_factor": 2.0,
+        "utilization_threshold": 0.85,
+        "p95_growth_factor": 1.5
+      },
+      "formal_v1": {
+        "load_ratios": [
+          0.6,
+          0.8,
+          0.95,
+          1.0,
+          1.1
+        ],
+        "scenarios": [
+          "static",
+          "network",
+          "compute",
+          "combined"
+        ],
+        "test_seed": 4242,
+        "msl_scenario": "combined",
+        "msl_rates": [
+          18,
+          36,
+          54,
+          72,
+          90,
+          108,
+          126,
+          144,
+          162,
+          180,
+          198,
+          216,
+          234,
+          252
+        ],
+        "slo_satisfaction_threshold": 0.95,
+        "max_drain_s": 120.0
+      },
+      "ddqn_fix_validation": {
+        "warmup_s": 5.0,
+        "measurement_s": 30.0,
+        "train_episodes": 16,
+        "scenarios": [
+          "static",
+          "combined"
+        ],
+        "load_ratios": [
+          0.8,
+          1.0
+        ],
+        "test_seed": 5252,
+        "collapse_top2_threshold": 0.8,
+        "network_window_fraction": [
+          0.25,
+          0.55
+        ],
+        "compute_window_fraction": [
+          0.35,
+          0.65
+        ]
+      },
+      "ppo_minimal": {
+        "scenario": "static",
+        "lambda_ref_rr": 180.0,
+        "load_ratio": 0.8,
+        "test_seed": 5252,
+        "warmup_s": 5.0,
+        "measurement_s": 30.0,
+        "collapse_top2_threshold": 0.8,
+        "collapse_violation_threshold": 0.95
+      },
+      "ppo_stochastic_diagnosis": {
+        "policy_sampling_seeds": [
+          6101,
+          6102,
+          6103,
+          6104,
+          6105,
+          6106,
+          6107,
+          6108,
+          6109,
+          6110
+        ],
+        "practical_probability_change": 0.01
+      },
+      "ppo_dynamic_diagnosis": {
+        "train_rollouts": 30,
+        "train_scenarios": [
+          "static",
+          "network",
+          "compute"
+        ],
+        "workload_seed_start": 30001,
+        "disturbance_seed_start": 40001,
+        "train_network_window": [
+          2.0,
+          6.0
+        ],
+        "train_compute_window": [
+          2.0,
+          6.0
+        ],
+        "test_workload_seed": 5252,
+        "test_disturbance_seed": 7300,
+        "test_network_window": [
+          12.0,
+          22.0
+        ],
+        "test_compute_window": [
+          12.0,
+          22.0
+        ],
+        "policy_sampling_seeds": [
+          8101,
+          8102,
+          8103,
+          8104,
+          8105,
+          8106,
+          8107,
+          8108,
+          8109,
+          8110
+        ],
+        "sensitivity_probability_threshold": 0.01
+      },
+      "supervised_probe": {
+        "lambda_ref_rr": 180.0,
+        "load_ratio": 0.8,
+        "trace_duration_s": 12.0,
+        "scenarios": [
+          "static",
+          "network",
+          "compute"
+        ],
+        "train_seeds": [
+          12001,
+          12002,
+          12003,
+          12004,
+          12005,
+          12006
+        ],
+        "validation_seeds": [
+          13001,
+          13002
+        ],
+        "test_seeds": [
+          14001,
+          14002,
+          14003
+        ],
+        "network_window": [
+          3.0,
+          8.0
+        ],
+        "compute_window": [
+          3.0,
+          8.0
+        ],
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "max_epochs": 30,
+        "validation_patience": 6,
+        "seed": 20260827,
+        "sensitivity_probability_threshold": 0.01,
+        "high_accuracy_threshold": 0.9,
+        "switch_success_threshold": 0.8
+      },
+      "nodewise_probe": {
+        "flat_probe_dir": "outputs/supervised_probe",
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "max_epochs": 30,
+        "validation_patience": 6,
+        "seed": 20260827,
+        "shared_hidden_sizes": [
+          128,
+          128
+        ],
+        "significant_accuracy_gain": 0.02,
+        "significant_switch_gain": 0.05
+      },
+      "nodewise_ppo_combined_diagnosis": {
+        "load_ratios": [
+          0.8,
+          1.0
+        ],
+        "lambda_ref_rr": 180.0,
+        "workload_seed": 5252,
+        "disturbance_seed": 7300,
+        "disturbance_window": [
+          12.0,
+          22.0
+        ],
+        "policy_sampling_seeds": [
+          8101,
+          8102,
+          8103,
+          8104,
+          8105,
+          8106,
+          8107,
+          8108,
+          8109,
+          8110
+        ]
+      },
+      "formal_nodewise_ppo": {
+        "lambda_ref_rr": 180.0,
+        "train_scenarios": [
+          "static",
+          "network",
+          "compute",
+          "combined"
+        ],
+        "train_load_ratios": [
+          0.6,
+          0.8,
+          0.95,
+          1.0
+        ],
+        "train_repeats_per_combination": 3,
+        "train_workload_seed_start": 60001,
+        "train_disturbance_seed_start": 70001,
+        "validation_repeats_per_combination": 2,
+        "validation_workload_seed_start": 80001,
+        "validation_disturbance_seed_start": 90001,
+        "train_network_window": [
+          2.0,
+          6.0
+        ],
+        "train_compute_window": [
+          2.0,
+          6.0
+        ],
+        "test_load_ratios": [
+          0.6,
+          0.8,
+          0.95,
+          1.0,
+          1.1
+        ],
+        "test_environment_seeds": [
+          100001,
+          100002,
+          100003,
+          100004,
+          100005,
+          100006,
+          100007,
+          100008,
+          100009,
+          100010
+        ],
+        "test_policy_sampling_seeds": [
+          110001,
+          110002,
+          110003,
+          110004,
+          110005,
+          110006,
+          110007,
+          110008,
+          110009,
+          110010
+        ],
+        "test_network_window": [
+          45.0,
+          75.0
+        ],
+        "test_compute_window": [
+          50.0,
+          80.0
+        ],
+        "msl_start_rate": 108.0,
+        "msl_step_rate": 18.0,
+        "msl_max_rate": 360.0,
+        "msl_environment_seeds": [
+          120001,
+          120002,
+          120003,
+          120004,
+          120005,
+          120006,
+          120007,
+          120008,
+          120009,
+          120010
+        ],
+        "msl_policy_sampling_seeds": [
+          130001,
+          130002,
+          130003,
+          130004,
+          130005,
+          130006,
+          130007,
+          130008,
+          130009,
+          130010
+        ],
+        "msl_monitor_interval_s": 1.0,
+        "msl_violation_threshold": 0.05,
+        "msl_normalized_queue_growth_threshold": 0.01
+      }
+    },
+    "config_path": "D:\\java\\develop\\drl-v5\\configs\\base.yaml"
+  }
+}

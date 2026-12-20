@@ -1,0 +1,6 @@
+algorithm,variant,mean_validation_goodput,selected
+A2C,default,0.18055555555555558,False
+A2C,separate,230.27777777777774,True
+DQN,flat,33.56944444444445,False
+DQN,multistep,231.4861111111111,True
+DQN,shared,157.3472222222222,False

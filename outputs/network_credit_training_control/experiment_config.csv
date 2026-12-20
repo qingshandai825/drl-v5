@@ -1,0 +1,2 @@
+training_scenarios,test_scenarios,estimators,rate,train_seed_start,rollouts,replicas,test_seeds,feature_edges_s,ridge,primary_metric,primary_test
+static|network,network|combined|static,ct_gae|input_baseline,260.0,191001,72,5,10,"[0.0, 0.05, 0.2, 0.6]",256.0,slo_goodput,network

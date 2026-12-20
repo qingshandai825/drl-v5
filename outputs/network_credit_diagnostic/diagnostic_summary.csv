@@ -1,0 +1,7 @@
+group,states,predicted_flips,stable_pair_flips,stable_best_changes,actor_matches_flip,stable_credit_states,credit_aligned,flip_stable_credit_states,flip_credit_aligned
+all,36,36,5,0,1,13,9,2,2
+1,12,12,1,0,0,5,3,1,1
+2,12,12,1,0,0,4,3,0,0
+3,12,12,3,0,1,4,3,1,1
+high,18,18,4,0,1,6,3,2,2
+low,18,18,1,0,0,7,6,0,0

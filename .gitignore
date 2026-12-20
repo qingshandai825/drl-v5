@@ -34,3 +34,8 @@ outputs/**
 !outputs/**/gradient_clipping_implementation_audit.csv
 !outputs/global_ppo_checkpoint_selection/protocol.json
 !outputs/global_ppo_checkpoint_selection/historical_grid/protocol.json
+!outputs/ppo_gate_algorithm_comparison/**/training_manifest.csv
+!outputs/ppo_gate_algorithm_comparison/protocol.json
+!outputs/ppo_gate_algorithm_comparison/final/protocol.json
+!outputs/ppo_gate_algorithm_comparison/final/comparison.png
+!outputs/ppo_gate_algorithm_comparison/final/comparison.pdf

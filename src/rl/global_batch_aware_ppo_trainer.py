@@ -172,7 +172,7 @@ class GlobalBatchAwarePPOTrainer:
             advantages, returns, next_value, float(simulator.holding_cost),
             int(simulator.deadline_misses))
 
-    def update(self, rollout: GlobalRollout) -> dict[str, float]:
+    def update(self, rollout: GlobalRollout, *, actor_credit_mask: np.ndarray | None = None) -> dict[str, float]:
         node_states = torch.as_tensor(rollout.node_features)
         critic_states = torch.as_tensor(rollout.critic_features)
         masks = torch.as_tensor(rollout.masks)
@@ -182,6 +182,11 @@ class GlobalBatchAwarePPOTrainer:
         advantages = torch.as_tensor(rollout.advantages)
         advantages = (advantages - advantages.mean()) / (
             advantages.std(unbiased=False) + 1e-8)
+        if actor_credit_mask is not None:
+            keep = torch.as_tensor(actor_credit_mask, dtype=torch.bool)
+            if keep.shape != advantages.shape:
+                raise ValueError("Actor credit mask must match rollout advantages")
+            advantages = advantages.masked_fill(~keep, 0.0)
         clip = float(self.params["clip_range"])
         indices = np.arange(len(actions)); logs = []
         self.model.train()

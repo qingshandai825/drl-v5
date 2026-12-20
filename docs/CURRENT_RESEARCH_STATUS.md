@@ -1,13 +1,14 @@
 # Current Research Status / 当前研究进度
 
-更新日期：2026-12-10。汇总正式多负载评测、近期训练场景对照、反事实回放、独立验证选点和门控消融。
+更新日期：2026-12-20。汇总正式多负载评测、PPO-Gate 论文基线对比、网络信用控制实验及动态训练队列事故复盘。
 
 ## 1. 当前结论
 
-正式主方案是**静态训练的 Global PPO + 推理阶段积压门控 + 固定本地重排**。Static-260 训练固定网络与算力的外部扰动，任务到达、队列和组批状态仍随时间变化。冻结权重后，在留出的动态 Combined 场景评估跨场景表现。
+正式主方案命名为 **PPO-Gate（静态训练的 Global PPO + 推理阶段积压门控 + 固定本地重排）**。Static-260 训练固定网络与算力的外部扰动，任务到达、队列和组批状态仍随时间变化。冻结权重后，在留出的动态 Combined 场景评估跨场景表现。
 
 - Combined 场景下，最终四档负载评测在 **240、260、280 tasks/s** 通过预设 GO 判据；**300 tasks/s 未通过，Overall GO = False**。
 - 混合方案在四档负载上的 SLO goodput 和违约率均优于 `BatchAwareGreedy`，但门控存在吞吐代价，P99 也并非在每档负载都优于基线。
+- PPO-Gate 的新一轮论文基线对比覆盖 DQN（32-step）、RR 和 A2C。四档负载下 goodput、违约率、平均时延及 P99 的配对区间均支持改善。300 请求/s 下裸 PPO 有 4/30 次队列深度达到 50，PPO-Gate 为 0/30。
 - 最新 Combined-260 同轨迹对照中，**裸静态 PPO 的平均 goodput、违约率和 P99 最好**。静态组加门控压低最坏队列峰值，动态组加门控改善吞吐和尾延迟，门控收益随提议策略而变。
 - 当前动态训练配置未显示可跨副本复现的评测优势。历史动态副本出现尾部事故，独立验证集能筛掉不合格权重。重训后的六个副本都选中第 72 轮，选点没有改变同批留出表现。
 - 旧的“网络时延越大，选择概率就应越低”判据不适用于存在组批与队列外部性的所有状态。当前证据仍不足以宣称 PPO 已稳定学会五类信息的联合使用。
@@ -41,6 +42,10 @@ Task Arrival
 - 门控仅在推理阶段干预，不更新 PPO 权重、奖励、观测或本地控制器。实现中的风险量与实验性队列控制结果，不构成形式化稳定性或逐任务 SLO 保证。
 
 ## 3. 当前主要性能证据
+
+### PPO-Gate 与 DQN、RR、A2C 的论文基线对比
+
+学习算法统一采用 Static-260 训练，在新的 10 条 Combined 留出轨迹（211001–211010）与四档负载 240/260/280/300 请求/s 上评估。DQN 和 A2C 各用三个副本、72 个 rollout、150,047 个决策，并按独立静态验证选取配置，最终 DQN 使用 32 步回报。RR 采用轮转路由，裸 PPO 用于门控消融。PPO-Gate 在四档负载的 SLO goodput、违约率、平均时延及 P99 均优于 DQN、RR、A2C，配对 95% bootstrap 区间支持上述指标的改善。PPO-Gate 的 120 场评估均无 P99 ≥ 1 秒或最大队列深度 ≥ 50 的事件。300 档相对裸 PPO 仍有 goodput 损失。结果与历史正式评测采用不同种子，具体对比见[完整报告](../outputs/ppo_gate_algorithm_comparison/report.md)和[最终性能汇总](../outputs/ppo_gate_algorithm_comparison/final/performance_summary.csv)。
 
 ### 3.1 Static-260 开发集：保留的正面结果
 
@@ -140,6 +145,9 @@ GO 要求同时满足：goodput 高于、违约率低于 `BatchAwareGreedy`，�
 | 信用到更新的对齐 | 审计发现训练信用与动作价值错配；仅改变优势均值中心化未通过改善判据，不能认定其为主要根因。 | [信用到更新审计](../outputs/credit_to_update_alignment_audit/diagnosis.md)、[优势归一化隔离](../outputs/advantage_normalization_isolation/diagnosis.md) |
 | 物理时域与归因范围 | 较长诊断时域可恢复部分动作价值信号，但物理时域信用控制未通过 Stage A，未进入完整训练；600 状态归因扩样也不支持仅靠自身任务或局部反事实信用解决问题。 | [信用显现](../outputs/action_consequence_credit_emergence/diagnosis.md)、[物理时域控制](../outputs/minimal_physical_horizon_credit_control/diagnosis.md)、[归因扩样](../outputs/stratified_attribution_sample_expansion/diagnosis.md) |
 | 反事实目标与未来随机性 | 反事实估计器未通过留出集判据；后续发现期望目标尚未收敛，因此不能直接把失败归因于当前可观测状态不足。K=32、25,920 次分支的审计仍未通过收敛判据。 | [估计器验证](../outputs/counterfactual_action_value_estimator/diagnosis.md)、[状态与随机性审计](../outputs/observable_state_target_stochasticity_audit/diagnosis.md)、[MC 收敛审计](../outputs/counterfactual_expectation_mc_convergence/diagnosis.md) |
+| 网络信用复测 | 固定 36 个状态和节点对，首轮 5 个均值翻转在两批各 64 条新未来轨迹上均未复现。 | [固定节点对复测](../outputs/network_credit_diagnostic/fixed_pair_replay/report.md) |
+| 信用估计训练与单步控制 | 加入线性未来到达基线后，Network-only 组 5 个副本的 goodput 全部下降。冻结 PPO 反事实信用与同幅度更新试验中，600 ms 参考信号仍有较大估计误差，替代信用未稳定改善动态组。 | [四组训练](../outputs/network_credit_training_control/report.md)、[匹配更新](../outputs/network_credit_matched_update/report.md) |
+| 队列失控与后期更新 | 原 Combined 第 3 副本的首发事故节点均为 A100，16 条事故轨迹中均有入队速率超过完成速率；短时分流使局部队列峰值全部下降。原始第 48 轮已存在 Combined 尾部风险，第 71、72 次更新进一步强化积压节点偏好。精确更新复现显示第 71 次对 T4 的负优势、第 72 次高积压 A100 的正优势是重要影响样本。 | [闭环事故复盘](../outputs/global_ppo_queue_failure_replay/report.md)、[逐轮检查点复盘](../outputs/global_ppo_queue_checkpoint_replay/report.md)、[第 71、72 次更新样本归因](../outputs/global_ppo_queue_checkpoint_replay/late_update_attribution/report.md) |
 
 当前应分别回答两个问题：混合方案在既定场景中能取得什么性能，以及 PPO 的联合状态使用和动作信用机制有哪些可靠证据。门控改善性能不等于训练信用已修复，旧的网络单调探针失效也不等于联合感知已成立。
 
