@@ -1,5 +1,7 @@
 # PPO-Gate 与 DQN、RR、A2C 的跨环境性能对比
 
+最新的[144 轮同预算对比](ppo_budget_check/report.md)已补齐裸 PPO、PPO-Gate，并复测 RR。下文保留原 72 轮结果。
+
 ## 实验协议
 
 PPO-Gate 指静态训练的 Global PPO，在推理时使用 SLO 归一化承诺积压门控（阈值 1.0）并采用固定本地重排。四条主对比曲线为 PPO-Gate、DQN、RR、A2C，另外保留同一权重的裸 PPO 作为门控消融。
