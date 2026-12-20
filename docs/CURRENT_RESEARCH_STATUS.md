@@ -1,6 +1,6 @@
 # Current Research Status / 当前研究进度
 
-更新日期：2026-12-20。汇总正式多负载评测、PPO-Gate 论文基线对比、网络信用控制实验及动态训练队列事故复盘。
+更新日期：2026-12-20。汇总正式多负载评测、PPO-Gate 论文基线对比与训练预算敏感性、网络信用控制实验及动态训练队列事故复盘。
 
 ## 1. 当前结论
 
@@ -9,6 +9,7 @@
 - Combined 场景下，最终四档负载评测在 **240、260、280 tasks/s** 通过预设 GO 判据；**300 tasks/s 未通过，Overall GO = False**。
 - 混合方案在四档负载上的 SLO goodput 和违约率均优于 `BatchAwareGreedy`，但门控存在吞吐代价，P99 也并非在每档负载都优于基线。
 - PPO-Gate 的新一轮论文基线对比覆盖 DQN（32-step）、RR 和 A2C。四档负载下 goodput、违约率、平均时延及 P99 的配对区间均支持改善。300 请求/s 下裸 PPO 有 4/30 次队列深度达到 50，PPO-Gate 为 0/30。
+- 延长 DQN 和 A2C 至 144 个 rollout 后，A2C 的动态性能明显改善，尾部事故由 42/120 降至 1/120。A2C-144 与 PPO-Gate-72 的四档 goodput 和 P99 配对区间均跨零。DQN-144 的静态性能改善，动态 P99 仍存在大幅波动和严重过载。原同预算结果与长训练结果应共同报告。
 - 最新 Combined-260 同轨迹对照中，**裸静态 PPO 的平均 goodput、违约率和 P99 最好**。静态组加门控压低最坏队列峰值，动态组加门控改善吞吐和尾延迟，门控收益随提议策略而变。
 - 当前动态训练配置未显示可跨副本复现的评测优势。历史动态副本出现尾部事故，独立验证集能筛掉不合格权重。重训后的六个副本都选中第 72 轮，选点没有改变同批留出表现。
 - 旧的“网络时延越大，选择概率就应越低”判据不适用于存在组批与队列外部性的所有状态。当前证据仍不足以宣称 PPO 已稳定学会五类信息的联合使用。
@@ -46,6 +47,10 @@ Task Arrival
 ### PPO-Gate 与 DQN、RR、A2C 的论文基线对比
 
 学习算法统一采用 Static-260 训练，在新的 10 条 Combined 留出轨迹（211001–211010）与四档负载 240/260/280/300 请求/s 上评估。DQN 和 A2C 各用三个副本、72 个 rollout、150,047 个决策，并按独立静态验证选取配置，最终 DQN 使用 32 步回报。RR 采用轮转路由，裸 PPO 用于门控消融。PPO-Gate 在四档负载的 SLO goodput、违约率、平均时延及 P99 均优于 DQN、RR、A2C，配对 95% bootstrap 区间支持上述指标的改善。PPO-Gate 的 120 场评估均无 P99 ≥ 1 秒或最大队列深度 ≥ 50 的事件。300 档相对裸 PPO 仍有 goodput 损失。结果与历史正式评测采用不同种子，具体对比见[完整报告](../outputs/ppo_gate_algorithm_comparison/report.md)和[最终性能汇总](../outputs/ppo_gate_algorithm_comparison/final/performance_summary.csv)。
+
+训练预算敏感性检查精确复现 DQN 与 A2C 的六份 72-rollout 权重，再训练至 144 轮（299,702 个决策）。A2C 在 300 档的平均 goodput 从 179.02 升至 252.29 请求/s，P99 从 6.039 秒降至 0.226 秒，PPO-Gate-72 同档为 252.18 请求/s 和 0.204 秒。DQN-144 的动态过载仍明显。该结果支持在当前实现下讨论训练预算敏感性与队列风险，同时保留 A2C 的长训练结果。 [训练预算复测](../outputs/ppo_gate_algorithm_comparison/baseline_budget_check/report.md)
+
+同预算裸 PPO 与 PPO-Gate 的配对结果显示，四档最大队列深度的改善区间均排除零，P99 差值区间均跨零。300 档平均最大队列深度由 20.33 降至 9.17，系统 goodput 由 260.70 降至 252.18 请求/s。门控贡献主要体现在过载风险控制，后续可在更强扰动下进行裸 PPO、PPO-Gate、A2C 与 A2C-Gate 的同协议对照。当前 PPO 和 A2C 的采样片段、更新频次和梯度裁剪存在差异，概率比裁剪的独立效果需要仅改变 PPO-Clip 的消融验证。 [门控配对区间](../outputs/ppo_gate_algorithm_comparison/final/paired_summary.csv)
 
 ### 3.1 Static-260 开发集：保留的正面结果
 

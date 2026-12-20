@@ -27,6 +27,8 @@ PPO-Gate 指静态训练的 Global PPO，在推理时使用 SLO 归一化承诺�
 
 ## 最终动态评测结果
 
+后续[训练预算敏感性实验](baseline_budget_check/report.md)将 DQN 与 A2C 延长至 144 个 rollout。A2C 的动态 P99 大幅降低，goodput 与原 PPO-Gate-72 接近，两项指标的配对差值区间在四档负载均跨零。DQN 仍有较严重动态过载。本节用于报告原统一训练预算下的结果。
+
 520 场评估完成，各负载与种子下轨迹哈希一致。以下为独立种子 211001–211010 的均值。
 
 | 负载（请求/s） | PPO-Gate goodput | DQN (32-step) | RR | A2C | 裸 PPO |
