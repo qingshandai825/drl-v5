@@ -1,0 +1,5 @@
+rate,measured_tasks,changed_routes,gained,lost,bypassed_gained,bypassed_lost,changed_batches,bypassed_tasks,bypassed_misses,net_gained
+240.0,143673,23857,507,465,0,16,37,43,16,42
+260.0,155769,58563,2122,1611,5,32,124,131,36,511
+280.0,168018,85058,5233,3692,22,64,334,344,83,1541
+300.0,180039,99514,9315,6245,57,211,814,826,255,3070

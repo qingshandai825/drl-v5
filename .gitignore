@@ -45,3 +45,5 @@ outputs/**
 !outputs/ppo_gate_algorithm_comparison/fifo_baselines/comparison.pdf
 !outputs/ppo_batch_awareness/comparison.png
 !outputs/ppo_batch_awareness/comparison.pdf
+!outputs/ppo_local_reorder/comparison.png
+!outputs/ppo_local_reorder/comparison.pdf

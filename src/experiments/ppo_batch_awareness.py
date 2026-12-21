@@ -155,13 +155,18 @@ def paired(raw):
     validate(raw)
     indexed = raw.set_index(["variant", "rate", "replica", "seed"])[list(METRICS)]
     delta = indexed.loc["full"].sort_index() - indexed.loc["no_batch"].sort_index()
+    return bootstrap_differences(delta)
+
+
+def bootstrap_differences(delta):
+    """Paired differences indexed by rate, replica and seed on the shared test grid."""
     rng = np.random.default_rng(213800)
     n, m = len(cmp.REPLICAS), len(SEEDS)
     ri = rng.integers(0, n, (10000, n))
     si = rng.integers(0, m, (10000, m))
     rows = []
     for rate, block in delta.groupby(level="rate"):
-        for metric in METRICS:
+        for metric in delta.columns:
             matrix = block[metric].unstack("seed").to_numpy()
             samples = matrix[ri[:, :, None], si[:, None, :]].mean(axis=(1, 2))
             low, high = np.quantile(samples, [.025, .975])
@@ -194,6 +199,12 @@ def summarize(raw, output):
 
 
 def plot_results(output):
+    styles = [("no_batch", "PPO, compute + network", "#2166a5", "o"),
+              ("full", "PPO, compute + network + batch", "#c64d18", "D")]
+    plot_comparison(output, "variant", styles, "PPO with batch features minus PPO without them")
+
+
+def plot_comparison(output, group_column, styles, description):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import MaxNLocator
 
@@ -202,15 +213,13 @@ def plot_results(output):
     panels = [("slo_goodput", "SLO goodput", "requests/s", 1),
               ("p99_e2e", "Mean episode P99", "ms", 1000),
               ("tasks_processed_in_batch_ratio", "Tasks in batches of four", "%", 100)]
-    styles = [("no_batch", "PPO, compute + network", "#2166a5", "o"),
-              ("full", "PPO, compute + network + batch", "#c64d18", "D")]
     fig, axes = plt.subplots(2, 3, figsize=(11.6, 6.1), sharex=True,
                              gridspec_kw={"height_ratios": [1.4, 1]})
     for (top, bottom), (metric, title, unit, scale) in zip(axes.T, panels):
         for variant, label, color, marker in styles:
-            group = means[means.variant == variant].sort_values("rate")
+            group = means[means[group_column] == variant].sort_values("rate")
             top.plot(group.rate, group[metric] * scale, color=color, marker=marker,
-                     markerfacecolor="white" if variant == "no_batch" else color,
+                     markerfacecolor="white" if variant == styles[0][0] else color,
                      markersize=6, markeredgewidth=1.5, linewidth=1.8, label=label)
         top.set_title(f"{title} ({unit})", fontsize=12, pad=10)
         data = diffs[diffs.metric == metric].sort_values("rate")
@@ -232,7 +241,7 @@ def plot_results(output):
     fig.legend(*axes[0, 0].get_legend_handles_labels(), ncol=2, loc="upper center",
                frameon=False, fontsize=11)
     fig.subplots_adjust(left=.065, right=.98, top=.86, bottom=.16, wspace=.28, hspace=.35)
-    fig.text(.5, .035, "Differences show PPO with batch features minus PPO without them. "
+    fig.text(.5, .035, f"Differences show {description}. "
              "Bars show paired 95% bootstrap intervals.", ha="center", fontsize=10)
     for suffix in ("png", "pdf"):
         fig.savefig(output / f"comparison.{suffix}", dpi=160, bbox_inches="tight")
