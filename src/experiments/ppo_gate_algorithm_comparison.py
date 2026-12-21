@@ -214,11 +214,11 @@ class A2CTrainer:
         return float(loss.detach())
 
 
-def train_rollout(config, trainer, algorithm, workload):
+def train_rollout(config, trainer, algorithm, workload, simulator=SafeReorderGlobalSimulator):
     encoder = GlobalBatchAwareEncoder(config)
     horizon = config["ppo"]["rollout_duration_s"]
     network, compute, _ = build_scenario(config, "static")
-    sim = SafeReorderGlobalSimulator(config, workload, None, network, compute)
+    sim = simulator(config, workload, None, network, compute)
     sim.start()
     task = sim.env.run(until=sim.arrival_store.get())
     state = encoder.encode(sim, task, horizon)
@@ -250,7 +250,7 @@ def config_for(config_path):
     return cfg
 
 
-def val_score(config, algorithm, model):
+def val_score(config, algorithm, model, simulator=SafeReorderGlobalSimulator):
     cfg = clone_config(config)
     cfg["experiment"].update(warmup_s=2.0, measurement_s=8.0)
     scores = []
@@ -259,7 +259,7 @@ def val_score(config, algorithm, model):
         network, compute, _ = build_scenario(cfg, "static", seed + 200000)
         policy = (DQNPolicy(cfg, model, 10.0) if algorithm == "DQN" else GlobalBatchAwarePPOPolicy(
             cfg, model=model, horizon_s=10.0, sampling_seed=seed + 300000))
-        result = SafeReorderGlobalSimulator(cfg, workload, policy, network, compute).run(RATE, None, 180.0, "static")
+        result = simulator(cfg, workload, policy, network, compute).run(RATE, None, 180.0, "static")
         scores.append(result.summary["slo_goodput"])
     return float(np.mean(scores))
 

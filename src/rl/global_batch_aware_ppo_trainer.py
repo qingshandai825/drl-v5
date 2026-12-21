@@ -30,16 +30,8 @@ GLOBAL_DEVELOPMENT_TEST_SEEDS = tuple(range(73001, 73011))
 FORMAL_FROZEN_TEST_SEEDS = set(range(100001, 100011))
 
 
-class SafeReorderGlobalSimulator(QueueControlSimulator):
-    """Frozen SafeBatchReorderHeuristic adapter; global policy is variable."""
-
-    def __init__(self, *args, **kwargs):
-        self.safe_heuristic = SafeBatchReorderHeuristic()
-        super().__init__(*args, queue_control_mode="batch_reorder",
-                         local_controller=None, **kwargs)
-
-    def _controller_action(self, node_index: int) -> LocalBatchAction:
-        return self.safe_heuristic.select_action(self, node_index)
+class _TrackedGlobalSimulator(QueueControlSimulator):
+    """Maintain the same in-flight observation counters under both local rules."""
 
     def dispatch(self, task, node_index: int) -> None:
         node = self.nodes[node_index]
@@ -67,6 +59,27 @@ class SafeReorderGlobalSimulator(QueueControlSimulator):
         node.queue.append(task)
         node.max_queue_depth = max(node.max_queue_depth, node.queue_depth)
         yield node._wake.put(True)
+
+
+class FifoGlobalSimulator(_TrackedGlobalSimulator):
+    """Allow batches only at the queue head, with no bypass or reordering."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, queue_control_mode="fifo", local_controller=None, **kwargs)
+        if not self.batch_enabled or self.max_batch_size != 4:
+            raise ValueError("The FIFO comparison requires batching enabled at size 4")
+
+
+class SafeReorderGlobalSimulator(_TrackedGlobalSimulator):
+    """Frozen SafeBatchReorderHeuristic adapter; global policy is variable."""
+
+    def __init__(self, *args, **kwargs):
+        self.safe_heuristic = SafeBatchReorderHeuristic()
+        super().__init__(*args, queue_control_mode="batch_reorder",
+                         local_controller=None, **kwargs)
+
+    def _controller_action(self, node_index: int) -> LocalBatchAction:
+        return self.safe_heuristic.select_action(self, node_index)
 
 
 @dataclass

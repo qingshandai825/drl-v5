@@ -1,0 +1,5 @@
+algorithm,replica,horizon,path,sha256,steps,validation_goodput,historical_match
+DQN,1,72,outputs/ppo_gate_algorithm_comparison/fifo_baselines/DQN_replica_1_72.pt,753fa7bbb4c043dfb6cda15cd18c05a1664429872b9c992f51ccefa67e7d5779,150047,209.375,
+DQN,1,96,outputs/ppo_gate_algorithm_comparison/fifo_baselines/DQN_replica_1_96.pt,b39021b96c0bedd96fd4ba190d88164c9f3d2aa50aad600e0d77beadaf83bc87,199862,173.5,
+DQN,1,120,outputs/ppo_gate_algorithm_comparison/fifo_baselines/DQN_replica_1_120.pt,108f943c449e3167a7c77f9558a5df5dd715fe0a061aa2a5c4880390f34dbda4,249756,240.875,
+DQN,1,144,outputs/ppo_gate_algorithm_comparison/fifo_baselines/DQN_replica_1_144.pt,743a9c9dd3239fd865df56f56dbd16a519deddd2f98a83d7b8bedd9f74e0699f,299702,250.5,

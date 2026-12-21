@@ -22,6 +22,11 @@ VARIANTS = {"DQN": "multistep", "A2C": "separate"}
 
 def train(job):
     config_path, output, algorithm, replica, original_path = job
+    return train_baseline(config_path, output, algorithm, replica,
+                          comparison.SafeReorderGlobalSimulator, original_path)
+
+
+def train_baseline(config_path, output, algorithm, replica, simulator, original_path=None):
     torch.set_num_threads(1)
     cfg = comparison.config_for(config_path)
     if algorithm == "DQN":
@@ -44,30 +49,31 @@ def train(job):
     else:
         trainer = comparison.A2CTrainer(cfg, VARIANTS[algorithm])
         model = trainer.model
-    old = torch.load(original_path, map_location="cpu", weights_only=True)
+    old = torch.load(original_path, map_location="cpu", weights_only=True) if original_path else None
     logs, manifest = [], []
     for index, workload in enumerate(workloads, 1):
-        metrics = comparison.train_rollout(cfg, trainer, algorithm, workload)
+        metrics = comparison.train_rollout(cfg, trainer, algorithm, workload, simulator=simulator)
         if metrics["steps"] != counts[index - 1] or not np.isfinite(metrics["loss"]):
             raise AssertionError(f"Unexpected training result {algorithm}/{replica}/{index}")
         row = {"algorithm": algorithm, "replica": replica, "rollout": index,
                "workload_seed": comparison.TRAIN_SEED_START + index - 1, **metrics}
         if index % 12 == 0:
-            row["validation_goodput"] = comparison.val_score(cfg, algorithm, model)
+            row["validation_goodput"] = comparison.val_score(cfg, algorithm, model, simulator=simulator)
             print(f"{algorithm} replica={replica} {index}/144 validation={row['validation_goodput']:.2f}", flush=True)
         logs.append(row)
         if index not in HORIZONS:
             continue
         state = model.state_dict()
-        if index == 72 and any(not torch.equal(w, old["model"][name]) for name, w in state.items()):
+        if old is not None and index == 72 and any(not torch.equal(w, old["model"][name]) for name, w in state.items()):
             raise AssertionError(f"Original 72-rollout weights did not reproduce: {algorithm}/{replica}")
         path = output / f"{algorithm}_replica_{replica}_{index}.pt"
         torch.save({"model": state, "algorithm": algorithm, "replica": replica,
-                    "variant": VARIANTS[algorithm], "rollout": index, "steps": sum(counts[:index])}, path)
+                    "variant": VARIANTS[algorithm], "rollout": index, "steps": sum(counts[:index]),
+                    "simulator": simulator.__name__}, path)
         manifest.append({"algorithm": algorithm, "replica": replica, "horizon": index,
                          "path": path.as_posix(), "sha256": comparison.file_sha256(path),
                          "steps": sum(counts[:index]), "validation_goodput": row["validation_goodput"],
-                         "historical_match": True if index == 72 else None})
+                         "historical_match": True if old is not None and index == 72 else None})
         pd.DataFrame(logs).to_csv(output / f"{algorithm}_replica_{replica}_training_summary.csv", index=False)
         pd.DataFrame(manifest).to_csv(output / f"{algorithm}_replica_{replica}_checkpoint_summary.csv", index=False)
     return manifest

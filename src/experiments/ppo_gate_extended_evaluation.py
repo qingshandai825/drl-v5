@@ -83,13 +83,13 @@ def matched_data(new):
     return raw.sort_values(KEYS)
 
 
-def paired(raw):
+def paired(raw, pairs=PAIRS):
     rng = np.random.default_rng(212802)
     rows = []
     for rate, group in raw.groupby("rate"):
         ri = rng.integers(0, len(cmp.REPLICAS), (10000, len(cmp.REPLICAS)))
         si = rng.integers(0, len(cmp.FINAL_TEST_SEEDS), (10000, len(cmp.FINAL_TEST_SEEDS)))
-        for a, h, b, k in PAIRS:
+        for a, h, b, k in pairs:
             for metric in cmp.METRICS:
                 def matrix(name, horizon):
                     frame = group[(group.algorithm == name) & (group.horizon == horizon)]

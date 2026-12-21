@@ -41,3 +41,5 @@ outputs/**
 !outputs/ppo_gate_algorithm_comparison/final/comparison.pdf
 !outputs/ppo_gate_algorithm_comparison/ppo_budget_check/*.png
 !outputs/ppo_gate_algorithm_comparison/ppo_budget_check/*.pdf
+!outputs/ppo_gate_algorithm_comparison/fifo_baselines/comparison.png
+!outputs/ppo_gate_algorithm_comparison/fifo_baselines/comparison.pdf
