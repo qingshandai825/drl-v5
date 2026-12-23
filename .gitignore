@@ -49,3 +49,7 @@ outputs/**
 !outputs/ppo_local_reorder/comparison.pdf
 !outputs/batch_efficiency/efficiency_overview.png
 !outputs/batch_efficiency/plot_overview.py
+!outputs/dynamic_batch_efficiency_comparison/protocol.json
+!outputs/dynamic_batch_efficiency_comparison/smoke/smoke.json
+!outputs/dynamic_batch_efficiency_comparison/*.png
+!outputs/dynamic_batch_efficiency_comparison/*.pdf

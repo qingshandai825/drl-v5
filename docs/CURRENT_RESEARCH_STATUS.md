@@ -1,11 +1,12 @@
 # Current Research Status / 当前研究进度
 
-更新日期为 2026-12-23。本次新增批处理收益敏感性实验，涵盖统一收益、GPU 和任务类型相关的异质收益，以及无计算收益的压力测试。
+更新日期为 2026-12-23。本次在批处理收益敏感性实验的基础上，补充了动态算网环境下的异质批处理训练与测试。
 
 ## 1. 当前结论
 
 正式主方案命名为 **PPO-Gate（静态训练的 Global PPO + 推理阶段积压门控 + 固定本地重排）**。Static-260 训练固定网络与算力的外部扰动，任务到达、队列和组批状态仍随时间变化。冻结权重后，在留出的动态 Combined 场景评估跨场景表现。
 
+- [动态算网与异质批处理实验](../outputs/dynamic_batch_efficiency_comparison/report.md)从头训练了 9 个模型，完成 1,200 场主实验和 360 场门控补充实验。关闭门控时，BAC-PPO 的平均有效吞吐量在 12 个组合中的 10 个高于 BatchAwareGreedy，但所有组合的配对 95% 区间均包含零。使用相同权重开启门控后，尾部异常从 60 场降至 0 场，11 个组合的平均有效吞吐量下降。
 - [批处理收益敏感性实验](../outputs/batch_efficiency/report.md)完成 7,040 场冻结评测。存在计算收益时，PPO-Gate 在 40 个环境与负载组合中的平均有效吞吐量均高于 BatchAwareGreedy，其中 39 个组合的配对 95% 区间支持提升。无收益时，四档负载均无法确认这一优势。
 - Combined 场景下，最终四档负载评测在 **240、260、280 tasks/s** 通过预设 GO 判据；**300 tasks/s 未通过，Overall GO = False**。
 - 混合方案在四档负载上的 SLO goodput 和违约率均优于 `BatchAwareGreedy`，但门控存在吞吐代价，P99 也并非在每档负载都优于基线。
@@ -59,7 +60,7 @@ Task Arrival
 - **门控代价。** 与关闭门控相比，门控在 44 个组合中均降低平均队列峰值，其中 40 个区间支持降低。23 个组合的有效吞吐量区间支持下降。统一 1.5 倍、300 请求/s 时，平均队列峰值从 29.03 降至 22.90，有效吞吐量减少 68.17 请求/s。
 - **无收益边界。** 允许组批但不节省计算时间时，三元 PPO 相对二元 PPO 在 280、300 档分别少完成 22.76、22.08 个按时请求/s。两档均严重过载。
 
-详见[逐场记录](../outputs/batch_efficiency/episode_summary.csv)、[配对区间](../outputs/batch_efficiency/paired_summary.csv)及[实验口径与复现步骤](../outputs/batch_efficiency/report.md)。收益随机化训练尚未开展。
+详见[逐场记录](../outputs/batch_efficiency/episode_summary.csv)、[配对区间](../outputs/batch_efficiency/paired_summary.csv)及[实验口径与复现步骤](../outputs/batch_efficiency/report.md)。后续的[收益随机化训练](../outputs/dynamic_batch_efficiency_comparison/report.md)单独报告。
 
 ### 三种 FIFO 基线与完整方案的系统对照
 

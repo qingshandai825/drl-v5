@@ -214,10 +214,12 @@ class A2CTrainer:
         return float(loss.detach())
 
 
-def train_rollout(config, trainer, algorithm, workload, simulator=SafeReorderGlobalSimulator):
-    encoder = GlobalBatchAwareEncoder(config)
+def train_rollout(config, trainer, algorithm, workload, simulator=SafeReorderGlobalSimulator, *,
+                  scenario="static", disturbance_seed=0, windows=None, encoder=None):
+    if encoder is None:
+        encoder = GlobalBatchAwareEncoder(config)
     horizon = config["ppo"]["rollout_duration_s"]
-    network, compute, _ = build_scenario(config, "static")
+    network, compute, _ = build_scenario(config, scenario, disturbance_seed, windows)
     sim = simulator(config, workload, None, network, compute)
     sim.start()
     task = sim.env.run(until=sim.arrival_store.get())

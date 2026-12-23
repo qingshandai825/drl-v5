@@ -1,0 +1,2 @@
+# Episode records reference the SHA-256 of the original Windows protocol file.
+outputs/dynamic_batch_efficiency_comparison/protocol.json text eol=crlf

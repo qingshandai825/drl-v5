@@ -59,6 +59,10 @@ gate applied at inference, and fixed local batch reordering. The
 [research status](docs/CURRENT_RESEARCH_STATUS.md) summarizes the evidence and
 open questions.
 
+- [Dynamic training with heterogeneous batching](outputs/dynamic_batch_efficiency_comparison/report.md)
+  compares BAC-PPO, DQN, A2C and BatchAwareGreedy across 12 test conditions.
+  The study trained nine models from scratch and evaluated PPO gating separately.
+  Rebuild the report with `python -m src.experiments.dynamic_batch_efficiency_comparison --summarize`.
 - [Batch efficiency sensitivity](outputs/batch_efficiency/report.md) compares
   six policies across 11 synthetic speedup profiles and four arrival rates.
   The [overview](outputs/batch_efficiency/efficiency_overview.png) shows paired
