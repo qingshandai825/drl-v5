@@ -59,6 +59,11 @@ gate applied at inference, and fixed local batch reordering. The
 [research status](docs/CURRENT_RESEARCH_STATUS.md) summarizes the evidence and
 open questions.
 
+- [Batch efficiency sensitivity](outputs/batch_efficiency/report.md) compares
+  six policies across 11 synthetic speedup profiles and four arrival rates.
+  The [overview](outputs/batch_efficiency/efficiency_overview.png) shows paired
+  differences in on-time throughput. Rebuild the tables from the 7,040 saved
+  episode summaries with `python -m src.experiments.batch_efficiency --summarize`.
 - [Formal Combined benchmark](outputs/global_ppo_final_combined_load_benchmark/report.md)
   covers four arrival rates and records the 300 tasks/s failure boundary.
 - [Static versus dynamic training](outputs/global_ppo_dynamic_response/report.md)
