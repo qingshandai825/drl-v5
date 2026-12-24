@@ -59,6 +59,11 @@ gate applied at inference, and fixed local batch reordering. The
 [research status](docs/CURRENT_RESEARCH_STATUS.md) summarizes the evidence and
 open questions.
 
+- [Final paper comparison](outputs/final_paper_baseline_comparison/report.md)
+  covers 320 Combined runs with Greedy, BA-Greedy, A2C and BAC-PPO.
+  Here BAC-PPO means PPO-Gate-144 with local reordering and backlog gating.
+  Rebuild the tables and Figures 4–5 with
+  `python -m src.experiments.final_paper_baseline_comparison --summarize`.
 - [Dynamic training with heterogeneous batching](outputs/dynamic_batch_efficiency_comparison/report.md)
   compares BAC-PPO, DQN, A2C and BatchAwareGreedy across 12 test conditions.
   The study trained nine models from scratch and evaluated PPO gating separately.

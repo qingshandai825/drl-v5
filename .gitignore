@@ -53,3 +53,6 @@ outputs/**
 !outputs/dynamic_batch_efficiency_comparison/smoke/smoke.json
 !outputs/dynamic_batch_efficiency_comparison/*.png
 !outputs/dynamic_batch_efficiency_comparison/*.pdf
+!outputs/final_paper_baseline_comparison/protocol.json
+!outputs/final_paper_baseline_comparison/fig*.pdf
+!outputs/final_paper_baseline_comparison/fig*.png

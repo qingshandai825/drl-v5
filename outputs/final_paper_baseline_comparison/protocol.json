@@ -1,0 +1,346 @@
+{
+  "scenario": "combined",
+  "rates_tasks_s": [
+    240.0,
+    260.0,
+    280.0,
+    300.0
+  ],
+  "test_seeds": [
+    211001,
+    211002,
+    211003,
+    211004,
+    211005,
+    211006,
+    211007,
+    211008,
+    211009,
+    211010
+  ],
+  "runs": {
+    "Greedy": 40,
+    "BA-Greedy": 40,
+    "A2C": 120,
+    "BAC-PPO": 120
+  },
+  "training": "Static-260, existing 144 rollouts, no retraining",
+  "workload_seed": "seed",
+  "disturbance_seed": "seed + 200000",
+  "policy_sampling_seed": "seed + 300000 (learned only)",
+  "workload": {
+    "process": "Poisson",
+    "task_mix": {
+      "resnet": 0.6,
+      "bert": 0.4
+    },
+    "slo_s": {
+      "resnet": 0.1,
+      "bert": 0.18
+    }
+  },
+  "topology": {
+    "centers": [
+      {
+        "center_id": "C1",
+        "base_network_delay_s": 0.005,
+        "nodes": [
+          {
+            "node_id": "N1",
+            "gpu_type": "A100",
+            "supported_task_types": [
+              "resnet",
+              "bert"
+            ]
+          },
+          {
+            "node_id": "N2",
+            "gpu_type": "A100",
+            "supported_task_types": [
+              "resnet",
+              "bert"
+            ]
+          },
+          {
+            "node_id": "N3",
+            "gpu_type": "T4",
+            "supported_task_types": [
+              "resnet",
+              "bert"
+            ]
+          }
+        ]
+      },
+      {
+        "center_id": "C2",
+        "base_network_delay_s": 0.015,
+        "nodes": [
+          {
+            "node_id": "N4",
+            "gpu_type": "A100",
+            "supported_task_types": [
+              "resnet",
+              "bert"
+            ]
+          },
+          {
+            "node_id": "N5",
+            "gpu_type": "T4",
+            "supported_task_types": [
+              "resnet",
+              "bert"
+            ]
+          },
+          {
+            "node_id": "N6",
+            "gpu_type": "T4",
+            "supported_task_types": [
+              "resnet",
+              "bert"
+            ]
+          }
+        ]
+      },
+      {
+        "center_id": "C3",
+        "base_network_delay_s": 0.03,
+        "nodes": [
+          {
+            "node_id": "N7",
+            "gpu_type": "A100",
+            "supported_task_types": [
+              "resnet",
+              "bert"
+            ]
+          },
+          {
+            "node_id": "N8",
+            "gpu_type": "T4",
+            "supported_task_types": [
+              "resnet",
+              "bert"
+            ]
+          },
+          {
+            "node_id": "N9",
+            "gpu_type": "T4",
+            "supported_task_types": [
+              "resnet",
+              "bert"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "batch": {
+    "enabled": true,
+    "max_batch_size": 4,
+    "efficiency_gain": 2.0
+  },
+  "service_times": [
+    {
+      "task_type": "resnet",
+      "gpu_type": "A100",
+      "batch_size": 1,
+      "base_service_time_s": 0.018,
+      "source_type": "synthetic_calibration"
+    },
+    {
+      "task_type": "resnet",
+      "gpu_type": "A100",
+      "batch_size": 4,
+      "base_service_time_s": 0.036,
+      "source_type": "synthetic_batch_calibration"
+    },
+    {
+      "task_type": "resnet",
+      "gpu_type": "T4",
+      "batch_size": 1,
+      "base_service_time_s": 0.035,
+      "source_type": "synthetic_calibration"
+    },
+    {
+      "task_type": "resnet",
+      "gpu_type": "T4",
+      "batch_size": 4,
+      "base_service_time_s": 0.07,
+      "source_type": "synthetic_batch_calibration"
+    },
+    {
+      "task_type": "bert",
+      "gpu_type": "A100",
+      "batch_size": 1,
+      "base_service_time_s": 0.032,
+      "source_type": "synthetic_calibration"
+    },
+    {
+      "task_type": "bert",
+      "gpu_type": "A100",
+      "batch_size": 4,
+      "base_service_time_s": 0.064,
+      "source_type": "synthetic_batch_calibration"
+    },
+    {
+      "task_type": "bert",
+      "gpu_type": "T4",
+      "batch_size": 1,
+      "base_service_time_s": 0.06,
+      "source_type": "synthetic_calibration"
+    },
+    {
+      "task_type": "bert",
+      "gpu_type": "T4",
+      "batch_size": 4,
+      "base_service_time_s": 0.12,
+      "source_type": "synthetic_batch_calibration"
+    }
+  ],
+  "warmup_s": 5.0,
+  "measurement_s": 20.0,
+  "duration_s": 25.0,
+  "drain_until_empty": true,
+  "disturbance_windows_s": {
+    "network": [
+      8.0,
+      16.0
+    ],
+    "compute": [
+      8.0,
+      16.0
+    ]
+  },
+  "center_index": "disturbance_seed % 3",
+  "added_network_s": 0.02,
+  "slow_nodes": "default_rng(disturbance_seed).choice(9, size=3, replace=False)",
+  "compute_dynamics": {
+    "normal_factor": 1.0,
+    "busy_factor": 1.5
+  },
+  "lambda_ref_rr": 180.0,
+  "simulator": "SafeReorderGlobalSimulator",
+  "local_controller": "SafeBatchReorderHeuristic",
+  "policies": {
+    "Greedy": "GreedyPolicy",
+    "BA-Greedy": "BatchAwareGreedyFIFO (routing only, lambda_batch=1)",
+    "A2C": "A2C-144 separate",
+    "BAC-PPO": "PPO-Gate-144"
+  },
+  "gate": {
+    "only": "BAC-PPO",
+    "mode": "enforce",
+    "max_normalized_backlog": 1.0,
+    "max_delta_L": null,
+    "min_slo_slack": null,
+    "fallback": "TrackedBatchAwareGreedy"
+  },
+  "checkpoint_manifest": [
+    {
+      "algorithm": "BAC-PPO",
+      "replica": 1,
+      "horizon": 144,
+      "steps": 299702,
+      "initialization_seed": 20260831,
+      "path": "outputs/ppo_gate_algorithm_comparison/ppo_budget_check/PPO_replica_1_144.pt",
+      "sha256": "a722b7483286d5c48dc8851b99856385d39d5b391196bcd322789b5e5704a577"
+    },
+    {
+      "algorithm": "BAC-PPO",
+      "replica": 2,
+      "horizon": 144,
+      "steps": 299702,
+      "initialization_seed": 20260832,
+      "path": "outputs/ppo_gate_algorithm_comparison/ppo_budget_check/PPO_replica_2_144.pt",
+      "sha256": "fb348d3c0aca348095e28a651b5e011c46cbe6b169e9c8b0fb46d8a3e7029be6"
+    },
+    {
+      "algorithm": "BAC-PPO",
+      "replica": 3,
+      "horizon": 144,
+      "steps": 299702,
+      "initialization_seed": 20260833,
+      "path": "outputs/ppo_gate_algorithm_comparison/ppo_budget_check/PPO_replica_3_144.pt",
+      "sha256": "edbbd823520e5afa3c5dde85efa977f59d5e3de0d10cb8bac0cf180b53914fd1"
+    },
+    {
+      "algorithm": "A2C",
+      "replica": 1,
+      "horizon": 144,
+      "steps": 299702,
+      "initialization_seed": 20260831,
+      "path": "outputs/ppo_gate_algorithm_comparison/baseline_budget_check/A2C_replica_1_144.pt",
+      "sha256": "b195f78998755e41c97f5b576e147767dfd6e860b37f07fc5db25adbe0cd87a2"
+    },
+    {
+      "algorithm": "A2C",
+      "replica": 2,
+      "horizon": 144,
+      "steps": 299702,
+      "initialization_seed": 20260832,
+      "path": "outputs/ppo_gate_algorithm_comparison/baseline_budget_check/A2C_replica_2_144.pt",
+      "sha256": "df55756a2af59ffb3ed077cf0e6a26982387e96fe2046a4f38772855db745214"
+    },
+    {
+      "algorithm": "A2C",
+      "replica": 3,
+      "horizon": 144,
+      "steps": 299702,
+      "initialization_seed": 20260833,
+      "path": "outputs/ppo_gate_algorithm_comparison/baseline_budget_check/A2C_replica_3_144.pt",
+      "sha256": "fda68b256d3bc9fed9fd79e8de531ab1e3134714c3567a7f0b0f8b475a3a1691"
+    }
+  ],
+  "training_seeds": [
+    78001,
+    78144
+  ],
+  "reward": {
+    "alpha": 1.0,
+    "beta": 1.0
+  },
+  "evidence": {
+    "ppo": "c5da6cb",
+    "a2c": "5e2fab2",
+    "gate_replay": "724d1aa",
+    "batch_ratio": "Greedy and BA-Greedy measured, BAC-PPO matched reference, A2C unavailable",
+    "trace": "joint SHA-256 via benchmark._trace_hash, component hashes regenerated",
+    "historical_counts": "verify violation_rate == 1 - round(slo_goodput * 20) / measured_tasks"
+  },
+  "units": {
+    "slo_goodput": "tasks/s",
+    "violation_rate": "fraction",
+    "max_queue_depth": "tasks",
+    "tail_event": "fraction",
+    "tasks_processed_in_batch_ratio": "fraction",
+    "mean_e2e": "s",
+    "p95_e2e": "s",
+    "p99_e2e": "s",
+    "mean_queue_wait": "s"
+  },
+  "aggregation": "equal episode weight, percentiles per run, peak over nodes per run",
+  "eligibility": "arrival_time in [5,25), include drain completions",
+  "tail_event": "p99_e2e >= 1.0 or max_queue_depth >= 50",
+  "bootstrap": {
+    "rng": "numpy.default_rng",
+    "seed": 212802,
+    "iterations": 10000,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "difference": "BAC-PPO minus baseline",
+    "pairing": "independently resample 3 replica and 10 seed indices, Cartesian product per rate",
+    "deterministic_baselines": "one shared measurement per seed, no replication of observations"
+  },
+  "source_sha256_lf": {
+    "outputs/ppo_gate_algorithm_comparison/ppo_budget_check/episode_summary.csv": "6b8947d4b629aef7fe0c83a85ebd2168eb5c16d11dc3664ee5a4cac0d75fa5b4",
+    "outputs/ppo_gate_algorithm_comparison/baseline_budget_check/episode_summary.csv": "81feadf806c32c887dcb00212b5176201b9ece3ae035882712b26555238cba17",
+    "outputs/ppo_gate_algorithm_comparison/fifo_baselines/episode_summary.csv": "931273ae623d22e81702d4e9e5e316ff8704803e248666d7b3793fc3da98a155",
+    "outputs/ppo_gate_algorithm_comparison/ppo_budget_check/paired_summary.csv": "404c13c905cee24cc04834f1592a5a1790e3489ae5b096dde843f037516dddcf",
+    "outputs/ppo_gate_algorithm_comparison/ppo_budget_check/performance_summary.csv": "bc760c68a774a00474d23c64fd7499fd9c53bd7672c815de5045a5d2e167b79e",
+    "outputs/ppo_gate_algorithm_comparison/baseline_budget_check/checkpoint_summary.csv": "da87149b2e74d522c6d3d87804bf8e4d1bf1d47cc66ad74bacd463082746aad2",
+    "outputs/ppo_gate_algorithm_comparison/ppo_budget_check/checkpoint_summary.csv": "40bd21a00c880dc9a4cc4feedbd2b8bab70d05b9c370299ee276b8229fb76659",
+    "data/benchmark_profiles.csv": "eeda5c79ea19ecfd5f9d70710134407dc5e51081d42b27a412ca23a77014c9a8",
+    "outputs/ppo_gate_algorithm_comparison/final/protocol.json": "676038b89caeeeeb899c05011c1a9988f6e85418966fed57f06e424ed27d0e00"
+  }
+}
